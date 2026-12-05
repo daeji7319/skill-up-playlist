@@ -1,4 +1,4 @@
-const CACHE = "skillup-pwa-v2";
+const CACHE = "skillup-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -23,9 +23,39 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
+// HTML 문서인지 판별 (아이폰 홈 화면 앱은 항상 mode: "navigate" 로 연다)
+function isHTMLRequest(request) {
+  if (request.mode === "navigate") return true;
+  const url = new URL(request.url);
+  return url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+}
+
+// HTML은 네트워크 우선: 새 배포를 바로 받고, 오프라인일 때만 캐시로 폴백
+function networkFirst(request) {
+  return fetch(request)
+    .then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put("./index.html", copy)).catch(() => {});
+      }
+      return res;
+    })
+    .catch(() =>
+      caches.match("./index.html").then((cached) => cached || caches.match("./"))
+    );
+}
+
+// 그 외 정적 파일은 캐시 우선
+function cacheFirst(request) {
+  return caches.match(request).then((cached) => cached || fetch(request));
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    isHTMLRequest(e.request) ? networkFirst(e.request) : cacheFirst(e.request)
   );
 });
