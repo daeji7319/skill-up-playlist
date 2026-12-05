@@ -3619,8 +3619,17 @@ setInterval(() => {
   if (document.getElementById("view-planner").classList.contains("active")) renderPlanner();
 }, 30000);
 
+/* 홈 화면으로 내려갔다 왔을 때: iOS 가 멈춰 둔 사운드를 이어서 */
+function resumeFocusIfNeeded() {
+  if (!focusIntent) return;
+  const waStalled = focusPlayer.kind === "wa" && sharedCtx && sharedCtx.state !== "running" && sharedCtx.state !== "closed";
+  const wavStalled = focusPlayer.kind === "wav" && focusPlayer.el && focusPlayer.el.paused;
+  if (!focusPlayer.playing || waStalled || wavStalled) playSound(currentSound);
+}
+
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
+  resumeFocusIfNeeded();
   const now = dateKey();
   if (now !== lastSeenDay) lastSeenDay = now;
   if (document.getElementById("view-timer").classList.contains("active")) renderTimer();
