@@ -570,12 +570,13 @@
     line-height: 1.45;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity .18s ease, transform .18s ease;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
     z-index: 90;
     word-break: keep-all;
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
   /* ---------------------------------------------------------------
      하단 고정 3탭 바
@@ -1820,6 +1821,7 @@ function saveTimerRecord() {
     return;
   }
   let saved = 0;
+  const savedSubjects = new Set();
   Object.keys(st.parts).forEach(d => {
     const log = loadLog(d);
     const per = st.parts[d] || {};
@@ -1828,16 +1830,17 @@ function saveTimerRecord() {
       if (sec <= 0) return;
       log[s] = (Number(log[s]) || 0) + sec;
       saved += sec;
+      savedSubjects.add(s);
     });
     saveLog(d, log);
   });
-  const subject = st.subject;
   st.parts = {};
   st.running = false;
   st.startedAt = null;
   saveTimer(st);
   renderTimer();
-  showToast(`${subject} ${fmtDur(saved * 1000)} 기록 저장 완료 ✓`);
+  const who = savedSubjects.size ? Array.from(savedSubjects).join("·") : st.subject;
+  showToast(`${who} ${fmtDur(saved * 1000)} 기록 저장 완료 ✓`);
 }
 
 function setTimerSubject(subj) {
