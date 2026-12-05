@@ -28,7 +28,8 @@
     --amber-soft: rgba(251, 191, 36, 0.14);
     --blue: #38BDF8;
     --blue-soft: rgba(56, 189, 248, 0.14);
-    --tabbar-h: calc(58px + env(safe-area-inset-bottom));
+    --tabbar-h: calc(65px + env(safe-area-inset-bottom));
+    --soundbar-h: 76px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -60,7 +61,7 @@
     z-index: 1;
     max-width: 820px;
     margin: 0 auto;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + var(--tabbar-h));
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + var(--tabbar-h) + var(--soundbar-h));
   }
 
   /* Tab views */
@@ -558,7 +559,7 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(24px + var(--tabbar-h));
+    bottom: calc(20px + var(--tabbar-h) + var(--soundbar-h));
     transform: translate(-50%, 14px);
     max-width: min(420px, calc(100vw - 32px));
     background: var(--surface-2);
@@ -1101,6 +1102,263 @@
     .suggest-chip { white-space: normal; }
     .suggest-hint .hint-scroll { display: none; }
   }
+
+  /* ---------------------------------------------------------------
+     집중 사운드 미니 플레이어 (하단 탭 바 바로 위 · 스포티파이 미니 바)
+     --------------------------------------------------------------- */
+  .soundbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--tabbar-h);
+    z-index: 69;
+    padding: 7px 10px 8px;
+    background: rgba(12, 12, 16, 0.94);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .sb-inner { max-width: 820px; margin: 0 auto; }
+  .sb-top { display: flex; align-items: center; gap: 8px; }
+  .sb-sounds {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .sb-sounds::-webkit-scrollbar { display: none; }
+  .sb-sounds.fade-right {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%);
+  }
+  .sb-sounds.fade-left {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+  }
+  .sb-sounds.fade-left.fade-right {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  }
+  .sb-snd {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 0 11px 0 8px;
+    height: 30px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .sb-snd .sb-emoji { font-size: 14px; line-height: 1; }
+  .sb-snd:active { transform: scale(0.97); }
+  .sb-snd.active {
+    background: var(--green-soft);
+    border-color: rgba(30, 215, 96, 0.45);
+    color: var(--green);
+  }
+  .soundbar.playing .sb-snd.active .sb-emoji { animation: sbPulse 1.5s ease-in-out infinite; }
+  @keyframes sbPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+  }
+  .sb-play {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: var(--green);
+    color: #000;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(30, 215, 96, 0.3);
+    transition: transform .1s ease;
+  }
+  .sb-play:active { transform: scale(0.94); }
+  .sb-vol-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; padding: 0 2px; }
+  .sb-vol-ico {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 16px;
+    border: none;
+    background: none;
+    color: var(--ink-3);
+    font-size: 12px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+  }
+  .sb-range {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 16px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .sb-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green) var(--pct, 60%), var(--surface-hover) var(--pct, 60%));
+  }
+  .sb-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+  .sb-range::-moz-range-track { height: 4px; border-radius: 999px; background: var(--surface-hover); }
+  .sb-range::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--green); }
+  .sb-range::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 50%; background: #fff; }
+
+  /* ---------------------------------------------------------------
+     교시 모드 (50분 수업 + 종소리)
+     --------------------------------------------------------------- */
+  .period-box {
+    background: linear-gradient(155deg, rgba(251, 191, 36, 0.09), rgba(30, 215, 96, 0.05) 60%, rgba(255, 255, 255, 0.015));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 14px 14px;
+    margin-bottom: 12px;
+  }
+  .pb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pb-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    min-width: 0;
+  }
+  .pb-title small { color: var(--ink-3); font-weight: 600; font-size: 10.5px; margin-left: 5px; }
+  .pb-bell {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 6px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pb-bell:active { background: var(--surface-hover); }
+  .period-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .period-chips::-webkit-scrollbar { display: none; }
+  .pchip {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .pchip small { font-size: 9.5px; color: var(--ink-3); font-weight: 700; letter-spacing: 0; }
+  .pchip:active { background: var(--surface-hover); }
+  .pchip.done { color: var(--ink-2); border-color: rgba(30, 215, 96, 0.35); }
+  .pchip.done small { color: var(--green); }
+  .pchip.break { border-style: dashed; }
+  .pchip:disabled { opacity: 0.45; }
+  .period-live { display: none; }
+  .period-box.running .period-chips { display: none; }
+  .period-box.running .period-live { display: block; }
+  .pl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .pl-name { font-size: 12px; font-weight: 800; color: var(--amber); }
+  .pl-end { font-size: 10.5px; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pl-time {
+    font-family: 'JetBrains Mono', 'DSEG7 Classic', monospace;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    margin: 2px 0 8px;
+  }
+  .pl-track {
+    height: 5px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .pl-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--amber), var(--green));
+    transition: width .4s linear;
+  }
+  .pl-cancel {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .pl-cancel:active { background: var(--surface-hover); }
 </style> 
 </head>
 <body>
@@ -1157,6 +1415,29 @@
 
   <!-- ================= 탭 2 · 타이머 ================= -->
   <section class="view" id="view-timer">
+    <section class="period-box" id="period-box">
+      <div class="pb-head">
+        <span class="pb-title">🏫 교시 모드<small>50분 · 끝나면 종소리</small></span>
+        <button class="pb-bell" id="btn-bell-test" type="button">🔔 종소리 테스트</button>
+      </div>
+      <div class="period-chips" id="period-chips">
+        <button class="pchip" data-period="1" type="button">1교시<small>50분</small></button>
+        <button class="pchip" data-period="2" type="button">2교시<small>50분</small></button>
+        <button class="pchip" data-period="3" type="button">3교시<small>50분</small></button>
+        <button class="pchip" data-period="4" type="button">4교시<small>50분</small></button>
+        <button class="pchip break" data-period="b" type="button">쉬는시간<small>10분</small></button>
+      </div>
+      <div class="period-live" id="period-live">
+        <div class="pl-top">
+          <span class="pl-name" id="period-name">1교시</span>
+          <span class="pl-end" id="period-end"></span>
+        </div>
+        <div class="pl-time" id="period-time">50:00</div>
+        <div class="pl-track"><div class="pl-fill" id="period-fill"></div></div>
+        <button class="pl-cancel" id="period-cancel" type="button">취소</button>
+      </div>
+    </section>
+
     <nav class="subject-chips" id="timer-subjects">
       <button class="chip active" data-subj="수학">수학</button>
       <button class="chip" data-subj="통합과학">통합과학</button>
@@ -1193,7 +1474,7 @@
       <div class="week-list" id="week-list"></div>
     </section>
 
-    <p class="hint">앱을 닫거나 홈 화면으로 내려도 실제로 흐른 시간이 그대로 이어져요. 측정한 시간은 <b>기록 저장</b>을 눌러야 오늘 기록에 더해집니다.</p>
+    <p class="hint">앱을 닫거나 홈 화면으로 내려도 실제로 흐른 시간이 그대로 이어져요. 측정한 시간은 <b>기록 저장</b>을 눌러야 오늘 기록에 더해집니다. 교시 모드는 50분(쉬는시간 10분)이 지나면 종이 울리고 기록까지 자동으로 저장돼요.</p>
   </section>
 
   <!-- ================= 탭 3 · 플래너 ================= -->
@@ -1240,6 +1521,26 @@
     <div class="plan-list" id="plan-list"></div>
   </section>
 </div>
+
+<!-- 하단 고정 집중 사운드 미니 플레이어 (3탭 바 바로 위) -->
+<aside class="soundbar" id="soundbar" aria-label="집중 사운드 미니 플레이어">
+  <div class="sb-inner">
+    <div class="sb-top">
+      <div class="sb-sounds" id="sb-sounds" role="group" aria-label="집중 사운드 선택">
+        <button class="sb-snd active" data-sound="rain" type="button" aria-pressed="true"><span class="sb-emoji">🌧️</span>빗소리</button>
+        <button class="sb-snd" data-sound="brown" type="button" aria-pressed="false"><span class="sb-emoji">🌊</span>브라운</button>
+        <button class="sb-snd" data-sound="lofi" type="button" aria-pressed="false"><span class="sb-emoji">🎹</span>로파이</button>
+        <button class="sb-snd" data-sound="cabin" type="button" aria-pressed="false"><span class="sb-emoji">✈️</span>기내</button>
+        <button class="sb-snd" data-sound="classroom" type="button" aria-pressed="false"><span class="sb-emoji">🏫</span>교실</button>
+      </div>
+      <button class="sb-play" id="sb-play" type="button" aria-label="재생">▶</button>
+    </div>
+    <div class="sb-vol-row">
+      <button class="sb-vol-ico" id="sb-vol-ico" type="button" aria-label="음소거">🔊</button>
+      <input class="sb-range" id="sb-vol" type="range" min="0" max="100" step="1" value="60" aria-label="집중 사운드 볼륨">
+    </div>
+  </div>
+</aside>
 
 <!-- 하단 고정 3탭 바 -->
 <nav class="tabbar" id="tabbar">
@@ -1304,6 +1605,830 @@ function safeSet(k, v) {
 function safeRemove(k) {
   try { localStorage.removeItem(k); } catch (e) {}
 }
+
+/* =====================================================================
+   집중 사운드 · 종소리 오디오 엔진 (이중 경로)
+   ---------------------------------------------------------------------
+   - Web Audio API 가 있으면 AudioContext + AudioBuffer 루프로 재생
+   - 없거나 막힌 환경(아이폰 피클 미니앱 등)은 순수 JS 로 만든 WAV 를
+     <audio loop> 로 재생 (eq-trainer 에서 검증한 방식)
+   - 두 경로 모두 같은 DSP 버퍼를 쓰므로 소리가 같다
+   - 모든 버퍼는 이음매 없이 순환하도록 꼬리를 머리에 크로스페이드한다
+   ===================================================================== */
+const AUDIO_SR = 24000;
+const ENGINE_FORCE = (function () {
+  try {
+    const q = new URLSearchParams(location.search).get("engine");
+    return (q === "wa" || q === "wav") ? q : "";
+  } catch (e) { return ""; }
+})();
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function whiteRaw(seed, len) {
+  const rnd = mulberry32(seed);
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) out[i] = rnd() * 2 - 1;
+  return out;
+}
+
+/* 핑크 노이즈 (Paul Kellet 근사) */
+function pinkRaw(seed, len) {
+  const rnd = mulberry32(seed);
+  const out = new Float32Array(len);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < len; i++) {
+    const w = rnd() * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179;
+    b1 = 0.99332 * b1 + w * 0.0750759;
+    b2 = 0.96900 * b2 + w * 0.1538520;
+    b3 = 0.86650 * b3 + w * 0.3104856;
+    b4 = 0.55000 * b4 + w * 0.5329522;
+    b5 = -0.7616 * b5 - w * 0.0168980;
+    out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
+    b6 = w * 0.115926;
+  }
+  return out;
+}
+
+/* 브라운 노이즈 (리키 적분) */
+function brownRaw(seed, len) {
+  const rnd = mulberry32(seed);
+  const out = new Float32Array(len);
+  let last = 0;
+  for (let i = 0; i < len; i++) {
+    const w = rnd() * 2 - 1;
+    last = (last + 0.02 * w) / 1.02;
+    out[i] = last * 3.2;
+  }
+  return out;
+}
+
+/* RBJ biquad 계수 */
+function lpCoef(f0, Q, sr) {
+  const f = Math.min(f0, sr * 0.45);
+  const w = 2 * Math.PI * f / sr, c = Math.cos(w), al = Math.sin(w) / (2 * Q);
+  const b0 = (1 - c) / 2, b1 = 1 - c, b2 = (1 - c) / 2, a0 = 1 + al, a1 = -2 * c, a2 = 1 - al;
+  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+}
+function hpCoef(f0, Q, sr) {
+  const f = Math.min(f0, sr * 0.45);
+  const w = 2 * Math.PI * f / sr, c = Math.cos(w), al = Math.sin(w) / (2 * Q);
+  const b0 = (1 + c) / 2, b1 = -(1 + c), b2 = (1 + c) / 2, a0 = 1 + al, a1 = -2 * c, a2 = 1 - al;
+  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+}
+function bpCoef(f0, Q, sr) {
+  const f = Math.min(f0, sr * 0.45);
+  const w = 2 * Math.PI * f / sr, al = Math.sin(w) / (2 * Q), c = Math.cos(w);
+  const b0 = al, b1 = 0, b2 = -al, a0 = 1 + al, a1 = -2 * c, a2 = 1 - al;
+  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+}
+function peekCoef(f0, Q, dB, sr) {
+  const A = Math.pow(10, dB / 40);
+  const w = 2 * Math.PI * Math.min(f0, sr * 0.45) / sr, c = Math.cos(w), al = Math.sin(w) / (2 * Q);
+  const b0 = 1 + al * A, b1 = -2 * c, b2 = 1 - al * A;
+  const a0 = 1 + al / A, a1 = -2 * c, a2 = 1 - al / A;
+  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+}
+function biquad(src, co) {
+  const n = src.length, y = new Float32Array(n);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < n; i++) {
+    const xi = src[i];
+    const yi = co[0] * xi + co[1] * x1 + co[2] * x2 - co[3] * y1 - co[4] * y2;
+    x2 = x1; x1 = xi; y2 = y1; y1 = yi;
+    y[i] = yi;
+  }
+  return y;
+}
+
+function rms(a) {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += a[i] * a[i];
+  return Math.sqrt(s / a.length) || 1e-9;
+}
+function normTo(a, target) {
+  const g = target / rms(a);
+  for (let i = 0; i < a.length; i++) a[i] *= g;
+  return a;
+}
+/* 피크만 부드럽게 눌러 클리핑 방지 */
+function softLimit(a, lim) {
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i] / lim;
+    if (x > 1 || x < -1) a[i] = Math.tanh(x * 1.1) * lim;
+  }
+  return a;
+}
+/* 꼬리(fade)를 머리에 등파워 크로스페이드 → 심리스 루프 */
+function foldLoop(buf, n, fade) {
+  const out = new Float32Array(n);
+  out.set(buf.subarray(0, n));
+  for (let j = 0; j < fade; j++) {
+    const t = j / fade, a = t * Math.PI / 2;
+    out[j] = buf[j] * Math.sin(a) + buf[n + j] * Math.cos(a);
+  }
+  return out;
+}
+
+/* 천천히 변하는 랜덤 컨트롤 신호 (lo~hi) */
+function smoothNoise(seed, len, sr, rate, lo, hi) {
+  const rnd = mulberry32(seed);
+  const step = Math.max(2, Math.round(sr / rate));
+  const out = new Float32Array(len);
+  let prev = rnd(), next = rnd();
+  for (let i = 0; i < len; i++) {
+    const p = i % step;
+    if (p === 0 && i > 0) { prev = next; next = rnd(); }
+    const t = p / step, s = t * t * (3 - 2 * t);
+    out[i] = lo + (hi - lo) * (prev + (next - prev) * s);
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------
+   1) 🌧️ 빗소리 — 따뜻한 로우패스 + 빗방울 텍스처
+   --------------------------------------------------------------- */
+function renderRain() {
+  const dur = 6, fade = Math.floor(AUDIO_SR * 0.4);
+  const n = Math.floor(AUDIO_SR * dur), len = n + fade;
+  const pink = pinkRaw(1201, len);
+  const warm = biquad(pink, lpCoef(2300, 0.7, AUDIO_SR));
+  const soft = biquad(warm, lpCoef(1000, 0.6, AUDIO_SR));
+  const rum = biquad(brownRaw(77, len), lpCoef(210, 0.7, AUDIO_SR));
+  normTo(warm, 0.10); normTo(soft, 0.06); normTo(rum, 0.055);
+  const slow = smoothNoise(3101, len, AUDIO_SR, 0.12, 0.80, 1.0);
+  const fast = smoothNoise(3102, len, AUDIO_SR, 0.6, 0.88, 1.0);
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    out[i] = (warm[i] * 0.85 + soft[i] * 0.6 + rum[i]) * slow[i] * fast[i];
+  }
+  // 빗방울: 짧은 밴드패스 노이즈 + 살짝 튀는 톤
+  const rnd = mulberry32(5150);
+  const tmpl = [];
+  for (let k = 0; k < 5; k++) {
+    const f0 = 1700 + k * 880 + rnd() * 400;
+    const dl = Math.floor(AUDIO_SR * 0.11);
+    const b = biquad(whiteRaw(700 + k, dl), bpCoef(f0, 1.4, AUDIO_SR));
+    for (let i = 0; i < dl; i++) {
+      const t = i / AUDIO_SR;
+      b[i] = b[i] * Math.exp(-t / 0.02) + 0.22 * Math.sin(2 * Math.PI * f0 * 1.9 * t) * Math.exp(-t / 0.009);
+    }
+    tmpl.push(b);
+  }
+  const drops = Math.floor(dur * 30);
+  for (let d = 0; d < drops; d++) {
+    const pos = Math.floor(rnd() * len);
+    const tpl = tmpl[Math.floor(rnd() * tmpl.length)];
+    const g = 0.02 + rnd() * 0.05;
+    for (let j = 0; j < tpl.length; j++) {
+      const idx = pos + j;
+      out[idx < len ? idx : idx - len] += tpl[j] * g;
+    }
+  }
+  const looped = foldLoop(out, n, fade);
+  normTo(looped, 0.105);
+  softLimit(looped, 0.95);
+  return looped;
+}
+
+/* ---------------------------------------------------------------
+   2) 🌊 브라운 노이즈 — 저역 중심의 부드러운 집중 노이즈
+   --------------------------------------------------------------- */
+function renderBrown() {
+  const dur = 8, fade = Math.floor(AUDIO_SR * 0.5);
+  const n = Math.floor(AUDIO_SR * dur), len = n + fade;
+  const base = brownRaw(4242, len);
+  const low = biquad(base, lpCoef(360, 0.75, AUDIO_SR));
+  const sub = biquad(low, lpCoef(130, 0.8, AUDIO_SR));
+  normTo(low, 0.10); normTo(sub, 0.07);
+  const lfo = smoothNoise(8801, len, AUDIO_SR, 0.055, 0.84, 1.0);
+  const lfo2 = smoothNoise(8802, len, AUDIO_SR, 0.013, 0.90, 1.0);
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    out[i] = (low[i] + sub[i]) * lfo[i] * lfo2[i];
+  }
+  const looped = foldLoop(out, n, fade);
+  const hp = biquad(looped, hpCoef(28, 0.7, AUDIO_SR));
+  normTo(hp, 0.115);
+  softLimit(hp, 0.95);
+  return hp;
+}
+
+/* ---------------------------------------------------------------
+   3) 🎹 로파이 코드 — Fmaj7 · Em7 · Dm7 · Cmaj7 4마디 루프
+   --------------------------------------------------------------- */
+function renderLofi() {
+  const bpm = 72, beat = 60 / bpm, bar = beat * 4;
+  const dur = bar * 4;
+  const n = Math.floor(AUDIO_SR * dur);
+  const fade = Math.floor(AUDIO_SR * 0.035);
+  const len = n + fade;
+  const out = new Float32Array(len);
+
+  const CHORDS = [
+    { notes: [53, 57, 60, 64], bass: 41 },
+    { notes: [52, 55, 59, 62], bass: 40 },
+    { notes: [50, 53, 57, 60], bass: 38 },
+    { notes: [48, 52, 55, 59], bass: 36 }
+  ];
+
+  // 같은 음높이는 한 번만 렌더해 두고 gain 만 바꿔 섞는다(모바일에서도 빠르게)
+  const noteCache = {};
+  function note(midi) {
+    if (noteCache[midi]) return noteCache[midi];
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    const dl = Math.floor(AUDIO_SR * 2.6);
+    const buf = new Float32Array(dl);
+    for (let i = 0; i < dl; i++) {
+      const t = i / AUDIO_SR;
+      const env = Math.min(1, t / 0.008) * Math.exp(-t / 0.95);
+      const body =
+        Math.sin(2 * Math.PI * f * t) +
+        0.34 * Math.sin(2 * Math.PI * 2.001 * f * t) * Math.exp(-t / 0.45) +
+        0.13 * Math.sin(2 * Math.PI * 3.01 * f * t) * Math.exp(-t / 0.22) +
+        0.28 * Math.sin(2 * Math.PI * f * 1.0016 * t);
+      buf[i] = body * env;
+    }
+    noteCache[midi] = buf;
+    return buf;
+  }
+  function hit(midi, at, gain) {
+    const buf = note(midi);
+    const start = Math.floor(at * AUDIO_SR);
+    if (start >= len) return;
+    const m = Math.min(buf.length, len - start);
+    for (let i = 0; i < m; i++) out[start + i] += buf[i] * gain;
+  }
+
+  CHORDS.forEach(function (ch, b) {
+    const t0 = b * bar;
+    ch.notes.forEach(function (m) { hit(m, t0, 0.115); });
+    ch.notes.forEach(function (m) { hit(m, t0 + beat * 2.5, 0.05); });
+    hit(ch.bass, t0, 0.09);
+    hit(ch.bass, t0 + beat * 2, 0.05);
+    hit(ch.notes[3] + 12, t0 + beat * 3.5, 0.018);
+  });
+
+  // 테이프 워블 → 따뜻한 로우패스
+  for (let i = 0; i < len; i++) {
+    const t = i / AUDIO_SR;
+    out[i] *= 0.94 + 0.05 * Math.sin(2 * Math.PI * 0.27 * t + 0.6) + 0.02 * Math.sin(2 * Math.PI * 0.09 * t);
+  }
+  const warm = biquad(out, lpCoef(3200, 0.55, AUDIO_SR));
+
+  // 바이닐 크래클
+  const rnd = mulberry32(3333);
+  const bed = biquad(biquad(pinkRaw(3334, len), hpCoef(1400, 0.7, AUDIO_SR)), lpCoef(7000, 0.6, AUDIO_SR));
+  normTo(bed, 0.0045);
+  for (let i = 0; i < len; i++) warm[i] += bed[i];
+  const clicks = Math.floor(dur * 2.2);
+  for (let c = 0; c < clicks; c++) {
+    const pos = Math.floor(rnd() * len);
+    const dl = 3 + Math.floor(rnd() * 14);
+    const g = 0.004 + rnd() * 0.016;
+    for (let j = 0; j < dl; j++) {
+      const idx = (pos + j) % len;
+      warm[idx] += (rnd() * 2 - 1) * g * Math.exp(-j / 4);
+    }
+  }
+
+  const looped = foldLoop(warm, n, fade);
+  normTo(looped, 0.075);
+  softLimit(looped, 0.95);
+  return looped;
+}
+
+/* ---------------------------------------------------------------
+   4) ✈️ 비행기 기내 — 60~180Hz 터빈 럼블 + 기내 공조 노이즈
+   --------------------------------------------------------------- */
+function renderCabin() {
+  const dur = 10, fade = Math.floor(AUDIO_SR * 0.6);
+  const n = Math.floor(AUDIO_SR * dur), len = n + fade;
+
+  const body = biquad(brownRaw(9311, len), lpCoef(160, 0.7, AUDIO_SR));
+  normTo(body, 0.12);
+
+  // 터빈: 저역 사인 여러 겹 + 느린 맥동
+  const drone = new Float32Array(len);
+  const hums = [[58, 0.50], [87, 0.32], [116, 0.22], [174, 0.12], [231, 0.06]];
+  hums.forEach(function (h, k) {
+    const f = h[0], amp = h[1];
+    const lfo = smoothNoise(9400 + k, len, AUDIO_SR, 0.03 + k * 0.011, 0.55, 1.0);
+    const det = 0.35 + k * 0.2;
+    for (let i = 0; i < len; i++) {
+      const t = i / AUDIO_SR;
+      const vib = 1 + 0.0012 * Math.sin(2 * Math.PI * (0.07 + k * 0.03) * t);
+      drone[i] += amp * lfo[i] * (Math.sin(2 * Math.PI * f * vib * t) + 0.6 * Math.sin(2 * Math.PI * (f + det) * t)) * 0.5;
+    }
+  });
+  normTo(drone, 0.075);
+
+  const air = biquad(biquad(pinkRaw(9320, len), hpCoef(240, 0.7, AUDIO_SR)), lpCoef(2600, 0.6, AUDIO_SR));
+  normTo(air, 0.055);
+  const airEnv = smoothNoise(9330, len, AUDIO_SR, 0.08, 0.75, 1.0);
+  const hiss = biquad(whiteRaw(9340, len), lpCoef(5200, 0.5, AUDIO_SR));
+  normTo(hiss, 0.012);
+
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    out[i] = body[i] * 0.9 + drone[i] + air[i] * airEnv[i] + hiss[i];
+  }
+  const looped = foldLoop(out, n, fade);
+  const hp = biquad(looped, hpCoef(30, 0.7, AUDIO_SR));
+  normTo(hp, 0.115);
+  softLimit(hp, 0.95);
+  return hp;
+}
+
+/* ---------------------------------------------------------------
+   5) 🏫 학교 교실 — 멀리서 들리는 웅성거림 + 필기/종이 질감
+   --------------------------------------------------------------- */
+function renderClassroom() {
+  const dur = 10, fade = Math.floor(AUDIO_SR * 0.6);
+  const n = Math.floor(AUDIO_SR * dur), len = n + fade;
+  const out = new Float32Array(len);
+
+  const voices = [
+    { seed: 7101, f1: 480, f2: 1320, g: 1.0 },
+    { seed: 7102, f1: 620, f2: 1750, g: 0.85 },
+    { seed: 7103, f1: 380, f2: 1080, g: 0.75 }
+  ];
+  voices.forEach(function (v) {
+    let src = pinkRaw(v.seed, len);
+    src = biquad(src, peekCoef(v.f1, 3.2, 9, AUDIO_SR));
+    src = biquad(src, peekCoef(v.f2, 4.0, 7, AUDIO_SR));
+    src = biquad(src, lpCoef(2600, 0.7, AUDIO_SR));
+    src = biquad(src, hpCoef(170, 0.7, AUDIO_SR));
+    const syl = smoothNoise(v.seed + 10, len, AUDIO_SR, 4.2, 0.05, 1.0);
+    const phrase = smoothNoise(v.seed + 20, len, AUDIO_SR, 0.5, 0.35, 1.0);
+    for (let i = 0; i < len; i++) {
+      out[i] += src[i] * Math.pow(syl[i], 2.1) * phrase[i] * 0.05 * v.g;
+    }
+  });
+
+  // 필기/종이 바스락
+  const rnd = mulberry32(7200);
+  const scratch = [];
+  for (let k = 0; k < 4; k++) {
+    const dl = Math.floor(AUDIO_SR * (0.05 + k * 0.02));
+    let w = whiteRaw(7210 + k, dl);
+    w = biquad(w, bpCoef(2800 + k * 700, 0.9, AUDIO_SR));
+    for (let i = 0; i < dl; i++) w[i] *= Math.exp(-(i / AUDIO_SR) / (0.02 + k * 0.01));
+    scratch.push(w);
+  }
+  const events = Math.floor(dur * 9);
+  for (let e = 0; e < events; e++) {
+    const pos = Math.floor(rnd() * len), tpl = scratch[Math.floor(rnd() * scratch.length)];
+    const g = 0.012 + rnd() * 0.03;
+    for (let j = 0; j < tpl.length; j++) {
+      const idx = (pos + j) % len;
+      out[idx] += tpl[j] * g;
+    }
+  }
+  // 책상/의자 쿵 (아주 가끔)
+  for (let e = 0; e < 3; e++) {
+    const pos = Math.floor(rnd() * len);
+    const dl = Math.floor(AUDIO_SR * 0.16);
+    for (let j = 0; j < dl; j++) {
+      const t = j / AUDIO_SR;
+      out[(pos + j) % len] += Math.sin(2 * Math.PI * 92 * t) * Math.exp(-t / 0.05) * 0.03;
+    }
+  }
+
+  const looped = foldLoop(out, n, fade);
+  normTo(looped, 0.095);
+  softLimit(looped, 0.95);
+  return looped;
+}
+
+/* ---------------------------------------------------------------
+   6) 🔔 학교 종소리 — 웨스트민스터 차임(미·도·레·솔) 두 번
+   --------------------------------------------------------------- */
+function addBellNote(out, t0, f, gain) {
+  const start = Math.floor(t0 * AUDIO_SR);
+  if (start >= out.length) return;
+  const dl = Math.min(out.length - start, Math.floor(AUDIO_SR * 3.4));
+  const parts = [
+    [1.0, 1.0, 1.0],
+    [2.0, 0.55, 0.55],
+    [2.41, 0.42, 0.42],
+    [3.01, 0.26, 0.30],
+    [4.21, 0.15, 0.20]
+  ];
+  for (let i = 0; i < dl; i++) {
+    const t = i / AUDIO_SR;
+    let s = 0;
+    for (let k = 0; k < parts.length; k++) {
+      const p = parts[k];
+      s += p[1] * Math.sin(2 * Math.PI * f * p[0] * t + k * 0.7) * Math.exp(-t / p[2]);
+    }
+    out[start + i] += s * Math.min(1, t / 0.004) * gain * 0.12;
+  }
+  // 타격음
+  const rnd = mulberry32(Math.floor(f));
+  const nl = Math.min(out.length - start, Math.floor(AUDIO_SR * 0.02));
+  for (let i = 0; i < nl; i++) {
+    out[start + i] += (rnd() * 2 - 1) * Math.exp(-(i / AUDIO_SR) / 0.003) * 0.03;
+  }
+}
+function renderBell() {
+  const n = Math.floor(AUDIO_SR * 9.2);
+  const out = new Float32Array(n);
+  const PATTERN = [
+    [0.00, 659.26],  // 미 E5
+    [0.62, 523.25],  // 도 C5
+    [1.24, 587.33],  // 레 D5
+    [1.86, 392.00]   // 솔 G4
+  ];
+  [0, 3.6].forEach(function (off) {
+    PATTERN.forEach(function (p) { addBellNote(out, off + p[0], p[1], 1); });
+  });
+  normTo(out, 0.16);
+  softLimit(out, 0.96);
+  return out;
+}
+
+/* ---------------------------------------------------------------
+   사운드 정의 · 렌더 캐시 · WAV 변환
+   --------------------------------------------------------------- */
+const SOUND_DEFS = {
+  rain: { label: "빗소리", emoji: "🌧️", render: renderRain },
+  brown: { label: "브라운 노이즈", emoji: "🌊", render: renderBrown },
+  lofi: { label: "로파이 코드", emoji: "🎹", render: renderLofi },
+  cabin: { label: "비행기 기내", emoji: "✈️", render: renderCabin },
+  classroom: { label: "학교 교실", emoji: "🏫", render: renderClassroom },
+  bell: { label: "학교 종소리", emoji: "🔔", render: renderBell }
+};
+const SOUND_KEY = "sound:current";
+const VOL_KEY = "sound:vol";
+
+const sampleCache = {};
+function samplesOf(key) {
+  if (!sampleCache[key]) sampleCache[key] = SOUND_DEFS[key].render();
+  return sampleCache[key];
+}
+
+function wavBytes(samples, sr) {
+  const n = samples.length;
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const wr = function (off, str) {
+    for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i));
+  };
+  wr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wr(8, "WAVE");
+  wr(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wr(36, "data"); v.setUint32(40, n * 2, true);
+  let off = 44;
+  for (let i = 0; i < n; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    off += 2;
+  }
+  return buf;
+}
+function b64(bytes) {
+  let s = "", CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) {
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  }
+  return btoa(s);
+}
+const wavUrlCache = {};
+const dataUrlCache = {};
+function wavUrl(key) {
+  if (wavUrlCache[key]) return wavUrlCache[key];
+  const bytes = wavBytes(samplesOf(key), AUDIO_SR);
+  let u;
+  try { u = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })); }
+  catch (e) { u = dataUrl(key); }
+  wavUrlCache[key] = u;
+  return u;
+}
+/* blob URL 을 막는 웹뷰를 위한 data URL 대비책 */
+function dataUrl(key) {
+  if (dataUrlCache[key]) return dataUrlCache[key];
+  const bytes = wavBytes(samplesOf(key), AUDIO_SR);
+  const u = "data:audio/wav;base64," + b64(new Uint8Array(bytes));
+  dataUrlCache[key] = u;
+  return u;
+}
+
+/* ---------------------------------------------------------------
+   재생기 — Web Audio 우선, 안 되면 WAV <audio>
+   --------------------------------------------------------------- */
+let sharedCtx = null;
+function getAudioCtx() {
+  if (sharedCtx) return sharedCtx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try { sharedCtx = new AC(); } catch (e) { sharedCtx = null; }
+  return sharedCtx;
+}
+
+function SoundPlayer(loop) {
+  this.loop = !!loop;
+  this.key = null;
+  this.kind = null;
+  this.playing = false;
+  this.volume = 0.6;
+  this.wa = null;
+  this.waBuf = {};
+  this.el = null;
+  this.onEnd = null;
+}
+SoundPlayer.prototype.kindOf = function () {
+  if (ENGINE_FORCE) return ENGINE_FORCE;
+  return (window.AudioContext || window.webkitAudioContext) ? "wa" : "wav";
+};
+SoundPlayer.prototype.stopWA = function (fade) {
+  const wa = this.wa;
+  if (!wa) return;
+  this.wa = null;
+  try {
+    if (sharedCtx && fade > 0) {
+      const t = sharedCtx.currentTime;
+      wa.gain.gain.cancelScheduledValues(t);
+      wa.gain.gain.setTargetAtTime(0.0001, t, fade / 3);
+      wa.src.stop(t + fade);
+    } else {
+      wa.src.stop();
+    }
+  } catch (e) {}
+};
+SoundPlayer.prototype.playWA = function (key) {
+  const ctx = getAudioCtx();
+  if (!ctx) return false;
+  if (ctx.state === "suspended") {
+    try { const p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  const samples = samplesOf(key);
+  let buf = this.waBuf[key];
+  if (!buf) {
+    buf = ctx.createBuffer(1, samples.length, AUDIO_SR);
+    if (buf.copyToChannel) buf.copyToChannel(samples, 0);
+    else buf.getChannelData(0).set(samples);
+    this.waBuf[key] = buf;
+  }
+  this.stopWA(0);
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.loop = this.loop;
+  const gain = ctx.createGain();
+  gain.gain.value = 0.0001;
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -10;
+  comp.knee.value = 12;
+  comp.ratio.value = 6;
+  comp.attack.value = 0.003;
+  comp.release.value = 0.25;
+  const an = ctx.createAnalyser();
+  an.fftSize = 2048;
+  src.connect(gain); gain.connect(comp); comp.connect(an); an.connect(ctx.destination);
+  src.start(0);
+  gain.gain.setTargetAtTime(this.volume, ctx.currentTime, 0.06);
+  const self = this;
+  src.onended = function () {
+    if (!self.wa || self.wa.src !== src) return;
+    self.wa = null;
+    self.playing = false;
+    if (self.onEnd) self.onEnd();
+  };
+  this.wa = { src: src, gain: gain, comp: comp, an: an };
+  this.playing = true;
+  return true;
+};
+SoundPlayer.prototype.playWAV = function (key, forceData) {
+  if (!this.el) {
+    const el = new Audio();
+    el.preload = "auto";
+    el.setAttribute("playsinline", "");
+    el.setAttribute("webkit-playsinline", "");
+    const self = this;
+    el.addEventListener("ended", function () {
+      if (el.loop) return;
+      self.playing = false;
+      if (self.onEnd) self.onEnd();
+    });
+    this.el = el;
+  }
+  const self = this;
+  try {
+    const url = forceData ? dataUrl(key) : wavUrl(key);
+    this.el.loop = this.loop;
+    if (this.el.src !== url) this.el.src = url;
+    try { this.el.currentTime = 0; } catch (e) {}
+    this.el.volume = Math.max(0, Math.min(1, this.volume));
+    const p = this.el.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        // blob URL 을 재생 못 하는 웹뷰면 data URL 로 한 번 더 시도
+        if (!forceData && self.el && self.el.src === url) self.playWAV(key, true);
+      });
+    }
+  } catch (e) { return false; }
+  this.playing = true;
+  return true;
+};
+SoundPlayer.prototype.play = function (key) {
+  this.key = key;
+  if (this.kindOf() === "wa" && this.playWA(key)) { this.kind = "wa"; return "wa"; }
+  if (this.playWAV(key)) { this.kind = "wav"; return "wav"; }
+  this.playing = false;
+  return null;
+};
+SoundPlayer.prototype.pause = function () {
+  if (this.kind === "wa") this.stopWA(0.12);
+  else if (this.el) { try { this.el.pause(); } catch (e) {} }
+  this.playing = false;
+};
+SoundPlayer.prototype.setVolume = function (v) {
+  this.volume = v;
+  if (this.wa && sharedCtx) {
+    try { this.wa.gain.gain.setTargetAtTime(v, sharedCtx.currentTime, 0.03); } catch (e) {}
+  }
+  if (this.el) { try { this.el.volume = Math.max(0, Math.min(1, v)); } catch (e) {} }
+};
+SoundPlayer.prototype.level = function () {
+  const wa = this.wa;
+  if (!wa || !wa.an || !wa.an.getFloatTimeDomainData) return 0;
+  const arr = new Float32Array(wa.an.fftSize);
+  wa.an.getFloatTimeDomainData(arr);
+  let s = 0;
+  for (let i = 0; i < arr.length; i++) s += arr[i] * arr[i];
+  return Math.sqrt(s / arr.length);
+};
+
+const focusPlayer = new SoundPlayer(true);
+const bellPlayer = new SoundPlayer(false);
+let focusIntent = false;
+let bellDuckFocus = false;
+
+let currentSound = safeGet(SOUND_KEY);
+if (!SOUND_DEFS[currentSound] || currentSound === "bell") currentSound = "rain";
+const savedVol = safeGet(VOL_KEY);
+let soundVol = savedVol == null ? 60 : Number(savedVol);
+if (!isFinite(soundVol) || soundVol < 0 || soundVol > 100) soundVol = 60;
+
+function renderSoundBar() {
+  const chips = document.querySelectorAll("#sb-sounds .sb-snd");
+  for (let i = 0; i < chips.length; i++) {
+    const b = chips[i], on = b.dataset.sound === currentSound;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  const bar = document.getElementById("soundbar");
+  if (bar) bar.classList.toggle("playing", !!focusPlayer.playing);
+  const btn = document.getElementById("sb-play");
+  if (btn) {
+    btn.textContent = focusPlayer.playing ? "❚❚" : "▶";
+    btn.setAttribute("aria-label", focusPlayer.playing ? "일시정지" : "재생");
+  }
+  const vol = document.getElementById("sb-vol");
+  if (vol) {
+    vol.value = String(soundVol);
+    vol.style.setProperty("--pct", soundVol + "%");
+  }
+  const ico = document.getElementById("sb-vol-ico");
+  if (ico) ico.textContent = soundVol === 0 ? "🔇" : (soundVol < 45 ? "🔉" : "🔊");
+}
+
+function scrollActiveChip() {
+  const act = document.querySelector("#sb-sounds .sb-snd.active");
+  if (act && act.scrollIntoView) {
+    try { act.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); } catch (e) {}
+  }
+}
+
+function playSound(key) {
+  const k = SOUND_DEFS[key] && key !== "bell" ? key : currentSound;
+  currentSound = k;
+  safeSet(SOUND_KEY, k);
+  focusPlayer.setVolume(soundVol / 100);
+  const used = focusPlayer.play(k);
+  focusIntent = !!used;
+  if (!used) showToast("이 환경에서는 소리를 재생할 수 없어요.");
+  renderSoundBar();
+  scrollActiveChip();
+  return used;
+}
+
+function toggleSound() {
+  if (focusPlayer.playing) {
+    focusIntent = false;
+    focusPlayer.pause();
+  } else {
+    playSound(currentSound);
+  }
+  renderSoundBar();
+}
+
+function setSoundVolume(v, persist) {
+  soundVol = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+  focusPlayer.setVolume(soundVol / 100);
+  // 종소리는 알람이라 무음으로 둬도 최소 55%로는 울린다
+  bellPlayer.setVolume(Math.max(0.55, soundVol / 100));
+  if (persist) safeSet(VOL_KEY, String(soundVol));
+  renderSoundBar();
+}
+
+/* 종소리: WAV 경로에서는 <audio> 하나만 울리는 아이폰을 위해 잠깐 비켜 준다 */
+function ringBell() {
+  const duck = focusPlayer.playing && focusPlayer.kind === "wav";
+  if (duck) focusPlayer.pause();
+  bellDuckFocus = duck;
+  bellPlayer.setVolume(Math.max(0.55, soundVol / 100));
+  bellPlayer.onEnd = function () {
+    if (bellDuckFocus && focusIntent) playSound(currentSound);
+    bellDuckFocus = false;
+  };
+  const used = bellPlayer.play("bell");
+  if (!used) showToast("종소리를 재생할 수 없어요. 볼륨을 확인해 주세요.");
+  renderSoundBar();
+}
+
+function updateSoundScroll() {
+  const s = document.getElementById("sb-sounds");
+  if (!s) return;
+  const max = s.scrollWidth - s.clientWidth;
+  s.classList.toggle("fade-left", s.scrollLeft > 2);
+  s.classList.toggle("fade-right", s.scrollLeft < max - 2);
+}
+window.addEventListener("resize", updateSoundScroll);
+window.addEventListener("load", function () { syncTabbarVar(); updateSoundScroll(); });
+
+/* 미니 플레이어 조작 */
+function syncTabbarVar() {
+  const tb = document.getElementById("tabbar");
+  if (!tb) return;
+  const h = Math.round(tb.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty("--tabbar-h", h + "px");
+}
+window.addEventListener("resize", syncTabbarVar);
+
+ document.getElementById("sb-sounds").addEventListener("click", function (e) {
+  const b = e.target.closest(".sb-snd");
+  if (!b) return;
+  playSound(b.dataset.sound);
+});
+document.getElementById("sb-sounds").addEventListener("scroll", updateSoundScroll, { passive: true });
+document.getElementById("sb-play").addEventListener("click", toggleSound);
+document.getElementById("sb-vol").addEventListener("input", function (e) {
+  setSoundVolume(e.target.value, false);
+});
+document.getElementById("sb-vol").addEventListener("change", function (e) {
+  setSoundVolume(e.target.value, true);
+});
+document.getElementById("sb-vol-ico").addEventListener("click", function () {
+  setSoundVolume(soundVol > 0 ? 0 : 60, true);
+});
+
+/* 디버그·검증용 훅 */
+window.__SOUND__ = {
+  engine: function () { return focusPlayer.kindOf(); },
+  used: function () { return focusPlayer.kind; },
+  playing: function () { return focusPlayer.playing; },
+  key: function () { return focusPlayer.key; },
+  level: function () { return focusPlayer.level(); },
+  bell: ringBell,
+  bellPlaying: function () { return bellPlayer.playing; },
+  ctxState: function () { return sharedCtx ? sharedCtx.state : "none"; },
+  ctxTime: function () { return sharedCtx ? sharedCtx.currentTime : 0; },
+  focusWav: function () {
+    const el = focusPlayer.el;
+    return el ? { paused: el.paused, t: el.currentTime, loop: el.loop, vol: el.volume } : null;
+  },
+  samples: function (k) { const a = samplesOf(k); return { len: a.length, rms: rms(a) }; },
+  wavBytes: function (k) { return wavBytes(samplesOf(k), AUDIO_SR).byteLength; },
+  /* 오프라인 렌더로 실제 출력 레벨 측정 (스피커 없는 환경 검증용) */
+  offline: function (key, seconds) {
+    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!Off) return Promise.resolve(0);
+    const dur = seconds || 0.6;
+    const oc = new Off(1, Math.floor(AUDIO_SR * dur), AUDIO_SR);
+    const data = samplesOf(key);
+    const b = oc.createBuffer(1, data.length, AUDIO_SR);
+    if (b.copyToChannel) b.copyToChannel(data, 0); else b.getChannelData(0).set(data);
+    const s = oc.createBufferSource();
+    s.buffer = b; s.loop = true;
+    const g = oc.createGain(); g.gain.value = 0.6;
+    s.connect(g); g.connect(oc.destination); s.start(0);
+    return oc.startRendering().then(function (buf) {
+      const d = buf.getChannelData(0);
+      let sum = 0;
+      for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+      return Math.sqrt(sum / d.length);
+    });
+  }
+};
 
 /* =====================================================================
    오늘의 말씀
@@ -1828,7 +2953,7 @@ function renderTimer() {
     sub.textContent = "과목을 고르고 시작을 눌러요";
   }
 
-  document.getElementById("btn-start").disabled = st.running;
+  document.getElementById("btn-start").disabled = st.running || !!loadPeriod();
   document.getElementById("btn-pause").disabled = !st.running;
   document.getElementById("btn-save").disabled = total < 1000;
 
@@ -1837,6 +2962,7 @@ function renderTimer() {
   });
 
   renderTimerStats();
+  renderPeriod();
 }
 
 function renderTimerStats() {
@@ -1952,6 +3078,197 @@ document.getElementById("timer-subjects").addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
   if (btn) setTimerSubject(btn.dataset.subj);
 });
+
+/* =====================================================================
+   교시 모드 (50분 수업 + 실제 학교 종소리)
+   ---------------------------------------------------------------------
+   localStorage["period:state"] =
+     { key, label, kind, subject, startedAt, targetEndAt }
+   - 종료 "시각"(targetEndAt)을 저장하므로 앱을 내렸다 와도 남은 시간이 정확하다
+   - 00:00 도달(또는 복귀 시 이미 지났을 때) → 종소리 + 토스트 + 공부 기록 저장
+   - 끝난 교시는 "period:done:YYYY-MM-DD" 에 남겨 칩에 표시한다
+   ===================================================================== */
+const PERIOD_KEY = "period:state";
+const PERIOD_DONE_PREFIX = "period:done:";
+const PERIODS = {
+  "1": { label: "1교시", minutes: 50, kind: "class" },
+  "2": { label: "2교시", minutes: 50, kind: "class" },
+  "3": { label: "3교시", minutes: 50, kind: "class" },
+  "4": { label: "4교시", minutes: 50, kind: "class" },
+  "b": { label: "쉬는시간", minutes: 10, kind: "break" }
+};
+let periodTicker = null;
+
+function loadPeriod() {
+  const raw = safeGet(PERIOD_KEY);
+  if (!raw) return null;
+  try {
+    const o = JSON.parse(raw);
+    if (!o || typeof o.targetEndAt !== "number" || typeof o.startedAt !== "number") return null;
+    if (!PERIODS[o.key]) return null;
+    return o;
+  } catch (e) { return null; }
+}
+function savePeriod(p) {
+  if (p) safeSet(PERIOD_KEY, JSON.stringify(p));
+  else safeRemove(PERIOD_KEY);
+}
+function fmtClock(ts) {
+  const d = new Date(ts);
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function fmtMMSS(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+}
+function loadPeriodDone() {
+  const raw = safeGet(PERIOD_DONE_PREFIX + dateKey());
+  if (!raw) return [];
+  try {
+    const a = JSON.parse(raw);
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function markPeriodDone(key) {
+  const a = loadPeriodDone();
+  if (a.indexOf(key) < 0) a.push(key);
+  safeSet(PERIOD_DONE_PREFIX + dateKey(), JSON.stringify(a));
+}
+/* 교시 시간을 날짜별 공부 기록에 더한다 */
+function addStudySeconds(startMs, endMs, subject) {
+  const segs = splitByDay(startMs, endMs);
+  let total = 0;
+  Object.keys(segs).forEach(function (d) {
+    const sec = Math.round(segs[d] / 1000);
+    if (sec <= 0) return;
+    const log = loadLog(d);
+    log[subject] = (Number(log[subject]) || 0) + sec;
+    saveLog(d, log);
+    total += sec;
+  });
+  return total;
+}
+
+function startPeriod(key) {
+  const def = PERIODS[key];
+  if (!def) return;
+  const running = loadPeriod();
+  if (running) {
+    showToast(`${running.label}이(가) 진행 중이에요. 취소하고 다시 시작해 주세요.`);
+    return;
+  }
+  const st = loadTimer();
+  if (st.running) {          // 자유 스톱워치가 돌고 있으면 잠깐 멈춰 둔다
+    settleTimer(st);
+    saveTimer(st);
+  }
+  const now = Date.now();
+  savePeriod({
+    key: key,
+    label: def.label,
+    kind: def.kind,
+    subject: st.subject,
+    startedAt: now,
+    targetEndAt: now + def.minutes * 60000
+  });
+  ensurePeriodTicker();
+  renderPeriod();
+  renderTimer();
+  showToast(`⏱️ ${def.label} 시작 · ${fmtClock(now + def.minutes * 60000)}에 종이 울려요`);
+}
+
+function cancelPeriod() {
+  const p = loadPeriod();
+  if (!p) return;
+  savePeriod(null);
+  if (periodTicker) { clearInterval(periodTicker); periodTicker = null; }
+  const elapsed = Math.max(0, Math.min(Date.now(), p.targetEndAt) - p.startedAt);
+  let saved = 0;
+  if (p.kind !== "break" && elapsed >= 60000) {
+    saved = addStudySeconds(p.startedAt, p.startedAt + elapsed, p.subject);
+  }
+  renderPeriod();
+  renderTimer();
+  showToast(saved > 0
+    ? `${p.label} 취소 · ${Math.round(saved / 60)}분은 기록에 저장했어요`
+    : `${p.label} 취소했어요`);
+}
+
+function finishPeriod(p) {
+  savePeriod(null);
+  if (periodTicker) { clearInterval(periodTicker); periodTicker = null; }
+  markPeriodDone(p.key);
+  let saved = 0;
+  if (p.kind !== "break") saved = addStudySeconds(p.startedAt, p.targetEndAt, p.subject);
+  ringBell();
+  renderPeriod();
+  renderTimer();
+  const tail = saved > 0 ? ` · ${p.subject} ${Math.round(saved / 60)}분 기록 저장 ✓` : " · 10분 쉬었어요";
+  showToast(`🔔 ${p.label} 끝! 종이 울렸어요${tail}`);
+}
+
+function renderPeriod() {
+  const box = document.getElementById("period-box");
+  if (!box) return;
+  const p = loadPeriod();
+  box.classList.toggle("running", !!p);
+  const done = loadPeriodDone();
+  document.querySelectorAll("#period-chips .pchip").forEach(function (b) {
+    b.classList.toggle("done", done.indexOf(b.dataset.period) >= 0);
+    b.disabled = !!p;
+  });
+  if (!p) return;
+  const left = Math.max(0, p.targetEndAt - Date.now());
+  const total = Math.max(1, p.targetEndAt - p.startedAt);
+  const nameEl = document.getElementById("period-name");
+  const endEl = document.getElementById("period-end");
+  const timeEl = document.getElementById("period-time");
+  const fillEl = document.getElementById("period-fill");
+  if (nameEl) nameEl.textContent = p.label;
+  if (endEl) endEl.textContent = `${fmtClock(p.targetEndAt)} 종`;
+  if (timeEl) timeEl.textContent = fmtMMSS(left);
+  if (fillEl) fillEl.style.width = Math.min(100, Math.max(0, ((total - left) / total) * 100)).toFixed(1) + "%";
+}
+
+function ensurePeriodTicker() {
+  if (periodTicker) return;
+  periodTicker = setInterval(function () {
+    const p = loadPeriod();
+    if (!p) {
+      clearInterval(periodTicker);
+      periodTicker = null;
+      return;
+    }
+    if (Date.now() >= p.targetEndAt) { finishPeriod(p); return; }
+    renderPeriod();
+  }, 250);
+}
+
+/* 앱을 다시 열었을 때: 이미 지난 교시면 바로 종을 울리고 기록한다 */
+function checkPeriod() {
+  const p = loadPeriod();
+  if (!p) { renderPeriod(); return; }
+  if (Date.now() >= p.targetEndAt) { finishPeriod(p); return; }
+  ensurePeriodTicker();
+  renderPeriod();
+}
+
+document.getElementById("period-chips").addEventListener("click", function (e) {
+  const b = e.target.closest(".pchip");
+  if (b && !b.disabled) startPeriod(b.dataset.period);
+});
+document.getElementById("period-cancel").addEventListener("click", cancelPeriod);
+document.getElementById("btn-bell-test").addEventListener("click", function () {
+  ringBell();
+  showToast("🔔 종소리 테스트 · 미·도·레·솔 차임벨");
+});
+
+window.__PERIOD__ = {
+  start: startPeriod,
+  cancel: cancelPeriod,
+  state: loadPeriod,
+  tick: checkPeriod
+};
 
 /* =====================================================================
    스터디 플래너
@@ -2281,6 +3598,7 @@ document.addEventListener("visibilitychange", () => {
   if (now !== lastSeenDay) lastSeenDay = now;
   if (document.getElementById("view-timer").classList.contains("active")) renderTimer();
   if (document.getElementById("view-planner").classList.contains("active")) renderPlanner();
+  checkPeriod();
 });
 
 /* 부팅 */
@@ -2291,6 +3609,11 @@ if ("serviceWorker" in navigator) {
 renderDailyVerse();
 renderTracks();
 renderTimer();
+setSoundVolume(soundVol, false);
+renderSoundBar();
+syncTabbarVar();
+updateSoundScroll();
+checkPeriod();
 const bootTab = safeGet(TAB_KEY) || "tracks";
 setTab(bootTab);
 planState.date = dateKey();
