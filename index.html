@@ -1068,7 +1068,7 @@
     background: var(--surface-2);
     color: var(--ink);
     border-radius: 999px;
-    padding: 5px 11px 5px 5px;
+    padding: 6px 12px 6px 5px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
@@ -1099,6 +1099,7 @@
   @media (min-width: 620px) {
     .suggest-chips { flex-wrap: wrap; overflow-x: visible; }
     .suggest-chip { white-space: normal; }
+    .suggest-hint .hint-scroll { display: none; }
   }
 </style> 
 </head>
@@ -1231,7 +1232,7 @@
     <section class="plan-suggest" aria-labelledby="suggest-title">
       <div class="suggest-head">
         <span class="suggest-title" id="suggest-title">✨ 추천 루틴</span>
-        <span class="suggest-hint">탭하면 바로 추가 · 옆으로 넘겨보세요</span>
+        <span class="suggest-hint">탭하면 바로 추가<span class="hint-scroll"> · 옆으로 넘겨보세요</span></span>
       </div>
       <div class="suggest-chips" id="suggest-chips"></div>
     </section>
