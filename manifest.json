@@ -1,7 +1,7 @@
 {
   "name": "실력 UP 플레이리스트",
   "short_name": "실력UP",
-  "description": "단원별 실력 UP 문제 · 오늘의 말씀 · 내 풀이 기록",
+  "description": "단원별 실력 UP 문제 · 오답노트 · 공부 타이머 · 스터디 플래너",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-const CACHE = "skillup-pwa-v3";
+const CACHE = "skillup-pwa-v4";
 const ASSETS = [
   "./",
   "./index.html",
