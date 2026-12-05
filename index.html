@@ -2097,12 +2097,18 @@ document.addEventListener("click", (e) => {
 });
 
 /* 타이머 화면 갱신 */
+let lastStatsAt = 0;
 function tickTimer() {
   const st = loadTimer();
   if (!st.running) return;
   const ms = sessionMs(st);
   document.getElementById("timer-display").textContent = fmtHMS(ms);
   document.getElementById("timer-sub").textContent = `${st.subject} · 이번 세션 ${fmtDur(ms)} · 저장 전`;
+  // 오늘 순공시간 / 막대그래프도 진행 중인 시간을 5초마다 따라가게
+  if (Date.now() - lastStatsAt > 5000) {
+    lastStatsAt = Date.now();
+    renderTimerStats();
+  }
 }
 timerUI = setInterval(() => {
   if (document.getElementById("view-timer").classList.contains("active")) tickTimer();
