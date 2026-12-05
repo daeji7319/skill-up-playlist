@@ -29,7 +29,7 @@
     --blue: #38BDF8;
     --blue-soft: rgba(56, 189, 248, 0.14);
     --tabbar-h: calc(65px + env(safe-area-inset-bottom));
-    --soundbar-h: 76px;
+    --soundbar-h: 88px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1112,16 +1112,26 @@
     right: 0;
     bottom: var(--tabbar-h);
     z-index: 69;
-    padding: 7px 10px 8px;
+    padding: 6px 10px 7px;
     background: rgba(12, 12, 16, 0.94);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
     border-top: 1px solid var(--border);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
   }
-  .sb-inner { max-width: 820px; margin: 0 auto; }
-  .sb-top { display: flex; align-items: center; gap: 8px; }
+  .sb-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "sounds sounds"
+      "vol    play";
+    align-items: center;
+    gap: 4px 8px;
+  }
   .sb-sounds {
+    grid-area: sounds;
     display: flex;
     gap: 6px;
     flex: 1;
@@ -1151,17 +1161,17 @@
     scroll-snap-align: start;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
     border-radius: 999px;
-    padding: 0 11px 0 8px;
+    padding: 0 10px 0 7px;
     height: 30px;
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.3px;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
@@ -1180,9 +1190,10 @@
     50% { transform: scale(1.18); }
   }
   .sb-play {
+    grid-area: play;
     flex: 0 0 auto;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border: none;
     border-radius: 50%;
     background: var(--green);
@@ -1198,7 +1209,7 @@
     transition: transform .1s ease;
   }
   .sb-play:active { transform: scale(0.94); }
-  .sb-vol-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; padding: 0 2px; }
+  .sb-vol-row { grid-area: vol; display: flex; align-items: center; gap: 7px; padding: 0 2px; }
   .sb-vol-ico {
     flex: 0 0 auto;
     width: 22px;
@@ -1240,6 +1251,16 @@
   .sb-range::-moz-range-track { height: 4px; border-radius: 999px; background: var(--surface-hover); }
   .sb-range::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--green); }
   .sb-range::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 50%; background: #fff; }
+  /* 넓은 화면: 칩은 여유 있게, 볼륨은 짧게 */
+  @media (min-width: 620px) {
+    .sb-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(150px, 240px) auto;
+      grid-template-areas: "sounds vol play";
+    }
+    .sb-snd { height: 32px; font-size: 12px; padding: 0 13px 0 9px; gap: 5px; }
+    .sb-snd .sb-emoji { font-size: 15px; }
+    .sb-vol-row { max-width: none; }
+  }
 
   /* ---------------------------------------------------------------
      교시 모드 (50분 수업 + 종소리)
@@ -1525,20 +1546,18 @@
 <!-- 하단 고정 집중 사운드 미니 플레이어 (3탭 바 바로 위) -->
 <aside class="soundbar" id="soundbar" aria-label="집중 사운드 미니 플레이어">
   <div class="sb-inner">
-    <div class="sb-top">
-      <div class="sb-sounds" id="sb-sounds" role="group" aria-label="집중 사운드 선택">
-        <button class="sb-snd active" data-sound="rain" type="button" aria-pressed="true"><span class="sb-emoji">🌧️</span>빗소리</button>
-        <button class="sb-snd" data-sound="brown" type="button" aria-pressed="false"><span class="sb-emoji">🌊</span>브라운</button>
-        <button class="sb-snd" data-sound="lofi" type="button" aria-pressed="false"><span class="sb-emoji">🎹</span>로파이</button>
-        <button class="sb-snd" data-sound="cabin" type="button" aria-pressed="false"><span class="sb-emoji">✈️</span>기내</button>
-        <button class="sb-snd" data-sound="classroom" type="button" aria-pressed="false"><span class="sb-emoji">🏫</span>교실</button>
-      </div>
-      <button class="sb-play" id="sb-play" type="button" aria-label="재생">▶</button>
+    <div class="sb-sounds" id="sb-sounds" role="group" aria-label="집중 사운드 선택">
+      <button class="sb-snd active" data-sound="rain" type="button" aria-pressed="true"><span class="sb-emoji">🌧️</span>빗소리</button>
+      <button class="sb-snd" data-sound="brown" type="button" aria-pressed="false"><span class="sb-emoji">🌊</span>브라운</button>
+      <button class="sb-snd" data-sound="lofi" type="button" aria-pressed="false"><span class="sb-emoji">🎹</span>로파이</button>
+      <button class="sb-snd" data-sound="cabin" type="button" aria-pressed="false"><span class="sb-emoji">✈️</span>기내</button>
+      <button class="sb-snd" data-sound="classroom" type="button" aria-pressed="false"><span class="sb-emoji">🏫</span>교실</button>
     </div>
     <div class="sb-vol-row">
       <button class="sb-vol-ico" id="sb-vol-ico" type="button" aria-label="음소거">🔊</button>
       <input class="sb-range" id="sb-vol" type="range" min="0" max="100" step="1" value="60" aria-label="집중 사운드 볼륨">
     </div>
+    <button class="sb-play" id="sb-play" type="button" aria-label="재생">▶</button>
   </div>
 </aside>
 
@@ -2368,9 +2387,17 @@ window.addEventListener("load", function () { syncTabbarVar(); updateSoundScroll
 /* 미니 플레이어 조작 */
 function syncTabbarVar() {
   const tb = document.getElementById("tabbar");
-  if (!tb) return;
-  const h = Math.round(tb.getBoundingClientRect().height);
-  if (h > 0) document.documentElement.style.setProperty("--tabbar-h", h + "px");
+  const sb = document.getElementById("soundbar");
+  const root = document.documentElement;
+  if (tb) {
+    const h = Math.round(tb.getBoundingClientRect().height);
+    if (h > 0) root.style.setProperty("--tabbar-h", h + "px");
+  }
+  if (sb) {
+    const h = Math.round(sb.getBoundingClientRect().height);
+    if (h > 0) root.style.setProperty("--soundbar-h", h + "px");
+  }
+  updateSoundScroll();
 }
 window.addEventListener("resize", syncTabbarVar);
 
