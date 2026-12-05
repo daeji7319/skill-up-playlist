@@ -2023,9 +2023,11 @@ function renderClassroom() {
   }
 
   const looped = foldLoop(out, n, fade);
-  normTo(looped, 0.095);
-  softLimit(looped, 0.95);
-  return looped;
+  // 멀리서 들리는 느낌: 고역을 살짝 죽인다
+  const far = biquad(looped, lpCoef(3600, 0.7, AUDIO_SR));
+  normTo(far, 0.095);
+  softLimit(far, 0.95);
+  return far;
 }
 
 /* ---------------------------------------------------------------
