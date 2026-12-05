@@ -125,6 +125,7 @@
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
+    min-height: 36px;
     max-width: 132px;
   }
   .acct-badge:active { background: var(--surface-hover); }
@@ -155,7 +156,7 @@
   .acct-badge.err .acct-dot { background: var(--pink); box-shadow: 0 0 0 3px rgba(250, 45, 72, 0.16); }
   @keyframes acct-pulse { 50% { opacity: 0.2; } }
   @media (max-width: 470px) {
-    .acct-badge { padding: 7px; max-width: 46px; gap: 5px; }
+    .acct-badge { padding: 8px; max-width: 46px; min-width: 40px; gap: 5px; justify-content: center; }
     .acct-badge .acct-label { display: none; }
     .send-btn { padding: 8px 10px; font-size: 12px; }
     .title-block h1 { font-size: 21px; letter-spacing: -0.5px; }
