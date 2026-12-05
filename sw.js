@@ -10,7 +10,12 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE).then((c) =>
+      // cache: "reload" → 브라우저 HTTP 캐시를 건너뛰고 항상 새 파일을 받아 둔다
+      c.addAll(ASSETS.map((a) => new Request(a, { cache: "reload" })))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -32,7 +37,7 @@ function isHTMLRequest(request) {
 
 // HTML은 네트워크 우선: 새 배포를 바로 받고, 오프라인일 때만 캐시로 폴백
 function networkFirst(request) {
-  return fetch(request)
+  return fetch(request, { cache: "reload" })
     .then((res) => {
       if (res && res.ok) {
         const copy = res.clone();
