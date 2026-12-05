@@ -226,6 +226,146 @@
   .acct-who small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-2); }
   .acct-stats { margin: 0 2px 12px; font-size: 11.5px; color: var(--ink-3); }
 
+  /* 마이페이지 (로그인 시) */
+  .mp-cover {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 14px;
+    margin-bottom: 16px;
+    background:
+      radial-gradient(130% 150% at 0% 0%, rgba(30, 215, 96, 0.20) 0%, rgba(30, 215, 96, 0) 58%),
+      radial-gradient(120% 160% at 100% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 55%),
+      linear-gradient(180deg, #181820 0%, #121217 100%);
+  }
+  .mp-id { display: flex; align-items: center; gap: 13px; }
+  .mp-idtext { min-width: 0; flex: 1; }
+  .mp-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #04140A;
+    background: linear-gradient(140deg, #1ED760 0%, #38BDF8 100%);
+    box-shadow: 0 8px 22px rgba(30, 215, 96, 0.26), inset 0 0 0 3px rgba(9, 9, 12, 0.55);
+    user-select: none;
+  }
+  .mp-nick-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .mp-nick {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mp-edit {
+    border: none;
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--ink-2);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .mp-edit:active { background: rgba(255, 255, 255, 0.18); }
+  .mp-email { margin-top: 3px; font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .mp-cloudline { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 10.5px; font-weight: 800; color: var(--green); }
+  .mp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(30, 215, 96, 0.16); flex: 0 0 auto; }
+  .mp-nickform { display: flex; align-items: center; gap: 6px; }
+  .mp-nick-input {
+    min-width: 0;
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(30, 215, 96, 0.55);
+    background: rgba(9, 9, 12, 0.65);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .mp-nick-input:focus { outline: none; border-color: var(--green); }
+  .mp-nick-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .mp-nick-btn.save { background: var(--green); color: #04140A; }
+  .mp-nick-btn.cancel { background: rgba(255, 255, 255, 0.09); color: var(--ink-2); }
+  .mp-nick-hint { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
+  .mp-sec { margin: 0 2px 8px; }
+  .mp-sec-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px; color: var(--ink-3); text-transform: uppercase; }
+  .mp-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    margin-bottom: 8px;
+  }
+  .mp-hero-cell { padding: 12px 13px; min-width: 0; }
+  .mp-hero-cell + .mp-hero-cell { border-left: 1px solid var(--border); }
+  .mp-hero-k { margin-bottom: 3px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+  .mp-hero-v { font-size: 21px; font-weight: 900; letter-spacing: -0.7px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-fire { font-size: 17px; margin-right: 1px; }
+  .mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .mp-tile { border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 255, 255, 0.035); padding: 10px 12px; min-width: 0; }
+  .mp-tile-k { margin-bottom: 2px; font-size: 10px; font-weight: 700; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mp-tile-v { font-size: 16px; font-weight: 900; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-tile-v em { margin-left: 3px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0; color: var(--ink-3); }
+  .mp-cloud {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  }
+  .mp-cloud-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .mp-cloud-title { font-size: 12.5px; font-weight: 800; }
+  .mp-cloud-badge { font-size: 10px; font-weight: 800; color: var(--green); background: var(--green-soft); padding: 3px 8px; border-radius: 999px; flex: 0 0 auto; }
+  .mp-cloud-badge.warn { color: var(--pink); background: var(--pink-soft); }
+  .mp-cloud-meta { font-size: 11.5px; line-height: 1.65; color: var(--ink-2); }
+  .acct-sheet .mp-cloud .btn { margin-top: 10px; }
+  /* 로그아웃 상태의 마이페이지 미리보기 */
+  .mp-preview {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .mp-preview .mp-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    background: linear-gradient(140deg, rgba(30, 215, 96, 0.55), rgba(56, 189, 248, 0.55));
+    box-shadow: none;
+    opacity: 0.85;
+  }
+  .mp-preview-t { font-size: 12.5px; font-weight: 800; }
+  .mp-preview-s { margin-top: 2px; font-size: 11px; line-height: 1.55; color: var(--ink-3); }
+
   /* Featured Daily Verse Album Card */
   .hero-verse {
     position: relative;
@@ -3793,7 +3933,7 @@ const Sync = (function () {
   const META_KEY = "sync:meta";     // { localStorageKey: 마지막 변경 시각(ms) }
   const STATE_KEY = "sync:state";   // { lastSync, lastError }
 
-  const PREFIXES = ["studylog:", "planner:", "status:", "ans:", "note:"];
+  const PREFIXES = ["studylog:", "planner:", "status:", "ans:", "note:", "profile:"];
   const EXACT_KEYS = ["sound:current", "sound:vol"];
   const PHOTO_PREFIX = "photo:";
   const PHOTO_MAX_CHARS = 100 * 1024;   // 100KB 이하 사진만 함께 동기화
@@ -3813,6 +3953,7 @@ const Sync = (function () {
   let flashT = null;
   let lastSnap = null;
   let watching = false;
+  let mpEditing = false;   // 마이페이지 닉네임 편집 중에는 자동 동기화 후 다시 그리지 않는다
 
   function readJSON(k, fb) {
     const raw = safeGet(k);
@@ -4074,6 +4215,16 @@ const Sync = (function () {
     return changed;
   }
 
+  // 이 기기에서 방금 바꾼 키를 "최신"으로 표시해 두고 동기화를 예약한다
+  function touch(k) {
+    if (!k) return;
+    meta[k] = Date.now();
+    safeSet(META_KEY, JSON.stringify(meta));
+    if (lastSnap) lastSnap[k] = safeGet(k);
+    else lastSnap = collectLocal();
+    schedule();
+  }
+
   function refreshAfterMerge() {
     try {
       renderTracks();
@@ -4142,7 +4293,7 @@ const Sync = (function () {
       return;
     }
     badge.classList.add("on");
-    badge.setAttribute("aria-label", "계정 " + (session.email || "") + " · 동기화 설정");
+    badge.setAttribute("aria-label", "마이페이지 · " + displayName());
     if (mode === "busy") {
       badge.classList.add("busy");
       if (label) label.textContent = "동기화 중…";
@@ -4154,7 +4305,7 @@ const Sync = (function () {
       if (label) label.textContent = "동기화됨 ✓";
       flashT = setTimeout(function () { setBadge("idle"); }, 2400);
     } else {
-      if (label) label.textContent = shortEmail(session.email);
+      if (label) label.textContent = displayName();
     }
   }
 
@@ -4171,6 +4322,82 @@ const Sync = (function () {
 
   function kbOf(n) {
     return (n / 1024) < 1024 ? (Math.max(0.1, n / 1024).toFixed(1) + "KB") : ((n / 1024 / 1024).toFixed(1) + "MB");
+  }
+
+  /* ---------------- 마이페이지: 프로필 · 공부 통계 ---------------- */
+  const NICK_KEY = "profile:nickname";
+
+  function savedNick() {
+    return String(safeGet(NICK_KEY) || "").replace(/\s+/g, " ").trim();
+  }
+
+  // 닉네임이 없으면 이메일 @ 앞부분을 그대로 쓴다
+  function displayName() {
+    const nick = savedNick();
+    if (nick) return nick;
+    const local = String((session && session.email) || "").split("@")[0];
+    return local || "내 계정";
+  }
+
+  function avatarInitial(name) {
+    const s = String(name || "").trim();
+    if (!s) return "?";
+    return /[가-힣]/.test(s[0]) ? s[0] : s[0].toUpperCase();
+  }
+
+  // 공부시간: 1분 미만은 "40초", 그 외 "48분" · "3시간 12분"
+  function fmtStudy(ms) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    if (sec <= 0) return "0분";
+    if (sec < 60) return sec + "초";
+    const min = Math.floor(sec / 60);
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    if (!h) return m + "분";
+    return h + "시간" + (m ? " " + m + "분" : "");
+  }
+
+  // 날짜별 총 공부시간(ms) — 저장된 studylog(초) + 타이머 미저장 구간 + 진행 중 구간
+  function studyMsByDay() {
+    const map = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(LOG_PREFIX) !== 0) continue;
+      const dk = k.slice(LOG_PREFIX.length);
+      let o = null;
+      try { o = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+      if (!o || typeof o !== "object" || Array.isArray(o)) continue;
+      Object.keys(o).forEach(function (s) {
+        map[dk] = (map[dk] || 0) + Math.max(0, Number(o[s]) || 0) * 1000;
+      });
+    }
+    const st = loadTimer();
+    Object.keys(st.parts || {}).forEach(function (dk) {
+      const per = st.parts[dk] || {};
+      Object.keys(per).forEach(function (s) {
+        map[dk] = (map[dk] || 0) + Math.max(0, Number(per[s]) || 0);
+      });
+    });
+    if (st.running && st.startedAt) {
+      const segs = splitByDay(Math.min(st.startedAt, Date.now()), Date.now());
+      Object.keys(segs).forEach(function (dk) { map[dk] = (map[dk] || 0) + segs[dk]; });
+    }
+    return map;
+  }
+
+  // 오늘(또는 오늘 기록이 없으면 어제)부터 거슬러 1초 이상 기록된 날을 센다
+  function studyStreak(map) {
+    function keyOf(n) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() - n);
+      return dateKey(d);
+    }
+    function ok(n) { return (map[keyOf(n)] || 0) >= 1000; }
+    let i = ok(0) ? 0 : 1;
+    let n = 0;
+    while (ok(i) && n < 3650) { n++; i++; }
+    return n;
   }
 
   function openAccount() {
@@ -4190,6 +4417,7 @@ const Sync = (function () {
   function renderAcctSheet() {
     const sheet = document.getElementById("acct-sheet");
     if (!sheet) return;
+    sheet.setAttribute("aria-label", session ? "마이페이지" : "계정 · 동기화");
     if (!session) {
       sheet.innerHTML = `
         <div class="grabber"></div>
@@ -4202,6 +4430,13 @@ const Sync = (function () {
         </div>
         ${PICKLE_MINIPAGE ? `<div class="acct-note">피클 앱 화면에서는 외부 서버로 로그인할 수 없어요. 홈 화면에 추가한 앱이나 브라우저에서 로그인하면 폰·PC가 이어져요.</div>` : ""}
         <p class="acct-lead">로그인하면 플래너 · 순공시간 · 오답 기록이 기기 사이에서 자동으로 맞춰져요.<br>로그인하지 않아도 지금처럼 이 기기에 그대로 저장돼요.</p>
+        <div class="mp-preview">
+          <div class="mp-avatar" aria-hidden="true">👤</div>
+          <div>
+            <div class="mp-preview-t">로그인하면 내 공부 프로필이 열려요</div>
+            <div class="mp-preview-s">순공시간 · 연속 공부일 · 완료 트랙 · 플래너 달성률을 한 화면에서 보고, 닉네임도 정할 수 있어요.</div>
+          </div>
+        </div>
         <div class="acct-form">
           <label class="acct-field">
             <span>이메일</span>
@@ -4232,33 +4467,91 @@ const Sync = (function () {
       return;
     }
 
+    const map = studyMsByDay();
+    const totalMs = Object.keys(map).reduce(function (t, k) { return t + (map[k] || 0); }, 0);
+    const streak = studyStreak(map);
+    const todayMs = map[dateKey()] || 0;
+    const plan = loadPlan(dateKey());
+    const planTotal = plan.items.length;
+    const planDone = plan.items.filter(function (it) { return it.done; }).length;
+    const planPct = planTotal ? Math.round((planDone / planTotal) * 100) : 0;
+    const notes = loadNotes();
+    const trackDone = notes.filter(function (n) { return getUserStatus(n) === "done"; }).length;
+    const periodsDone = loadPeriodDone().filter(function (k) { return k !== "b"; }).length;
     const keys = collectLocal();
     const bytes = JSON.stringify(keys).length;
     const count = Object.keys(keys).length;
+    const name = displayName();
+    const initial = avatarInitial(name);
     sheet.innerHTML = `
       <div class="grabber"></div>
       <div class="sheet-head">
-        <div>
-          <div class="np-label">계정 · 동기화</div>
-          <h2 class="acct-h2">계정이 연결되어 있어요</h2>
-        </div>
+        <div class="np-label">마이페이지</div>
         <button class="close-btn" id="acct-close" type="button" aria-label="닫기">✕</button>
       </div>
-      <div class="acct-who">
-        <span class="acct-dot" aria-hidden="true"></span>
-        <div>
-          <b>${escapeHtml(session.email || "로그인됨")}</b>
-          <small>마지막 동기화 ${fmtAt(state.lastSync)}</small>
+
+      <section class="mp-cover" aria-label="프로필">
+        <div class="mp-id">
+          <div class="mp-avatar" aria-hidden="true">${escapeHtml(initial)}</div>
+          <div class="mp-idtext">
+            <div id="mp-nick-wrap">
+              <div class="mp-nick-row">
+                <b class="mp-nick" title="${escapeHtml(name)}">${escapeHtml(name)}</b>
+                <button class="mp-edit" id="mp-nick-edit" type="button" aria-label="닉네임 변경">✏️</button>
+              </div>
+            </div>
+            <div class="mp-email">${escapeHtml(session.email || "로그인됨")}</div>
+            <div class="mp-cloudline"><span class="mp-dot" aria-hidden="true"></span>클라우드 연결됨</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="mp-sec"><span class="mp-sec-label">내 공부 통계</span></div>
+      <div class="mp-hero">
+        <div class="mp-hero-cell">
+          <div class="mp-hero-k">누적 총 순공시간</div>
+          <div class="mp-hero-v" id="mp-total">${fmtStudy(totalMs)}</div>
+        </div>
+        <div class="mp-hero-cell">
+          <div class="mp-hero-k">연속 공부일</div>
+          <div class="mp-hero-v" id="mp-streak"><span class="mp-fire" aria-hidden="true">🔥</span> ${streak}일 연속</div>
         </div>
       </div>
-      <p class="acct-stats">이 기기의 기록 ${count}개 · 약 ${kbOf(bytes)}${state.lastError ? "" : " · 자동 동기화 켜짐"}</p>
-      <button class="btn btn-primary" id="acct-sync" type="button">지금 동기화</button>
-      <button class="btn btn-outline" id="acct-logout" type="button">로그아웃</button>
-      <p class="acct-hint">로그아웃해도 이 기기에 저장된 기록은 그대로 남아 있어요.</p>
+      <div class="mp-grid">
+        <div class="mp-tile">
+          <div class="mp-tile-k">오늘 순공시간</div>
+          <div class="mp-tile-v" id="mp-today">${fmtStudy(todayMs)}</div>
+        </div>
+        <div class="mp-tile">
+          <div class="mp-tile-k">오늘 플래너 달성률</div>
+          <div class="mp-tile-v" id="mp-plan">${planTotal ? planPct + "%" : "—"}<em>${planTotal ? planDone + "/" + planTotal + " 완료" : "할 일 없음"}</em></div>
+        </div>
+        <div class="mp-tile">
+          <div class="mp-tile-k">완료한 실력 UP 트랙</div>
+          <div class="mp-tile-v" id="mp-tracks">${trackDone}<em>/ ${notes.length}</em></div>
+        </div>
+        <div class="mp-tile">
+          <div class="mp-tile-k">오늘 완료한 교시</div>
+          <div class="mp-tile-v" id="mp-periods">${periodsDone}<em>/ 4교시</em></div>
+        </div>
+      </div>
+
+      <section class="mp-cloud" aria-label="클라우드 동기화">
+        <div class="mp-cloud-head">
+          <span class="mp-cloud-title">☁️ 클라우드 동기화</span>
+          <span class="mp-cloud-badge ${state.lastError ? "warn" : ""}">${state.lastError ? "확인 필요" : "자동 켜짐"}</span>
+        </div>
+        <div class="mp-cloud-meta">마지막 동기화 ${fmtAt(state.lastSync)}<br>저장된 기록 ${count}개 · 약 ${kbOf(bytes)}</div>
+        <button class="btn btn-primary" id="acct-sync" type="button">지금 동기화</button>
+        <button class="btn btn-outline" id="acct-logout" type="button">로그아웃</button>
+      </section>
+      <p class="acct-hint">닉네임과 기록은 로그인한 계정에 함께 저장돼요. 로그아웃해도 이 기기의 기록은 그대로 남아요.</p>
       <div class="acct-msg ${state.lastError ? "err" : ""}" id="acct-msg" role="status" aria-live="polite">${state.lastError ? escapeHtml(state.lastError) : ""}</div>
     `;
     const close = document.getElementById("acct-close");
     if (close) close.onclick = closeAccount;
+    const editBtn = document.getElementById("mp-nick-edit");
+    if (editBtn) editBtn.onclick = startNickEdit;
     const syncBtn = document.getElementById("acct-sync");
     if (syncBtn) syncBtn.onclick = function () {
       syncBtn.disabled = true;
@@ -4269,7 +4562,47 @@ const Sync = (function () {
     if (outBtn) outBtn.onclick = function () { logout(); };
   }
 
+  function startNickEdit() {
+    if (mpEditing) return;
+    const wrap = document.getElementById("mp-nick-wrap");
+    if (!wrap) return;
+    mpEditing = true;
+    wrap.innerHTML = `
+      <div class="mp-nickform">
+        <input class="mp-nick-input" id="mp-nick-input" type="text" maxlength="12" autocomplete="nickname" enterkeyhint="done" placeholder="닉네임 (예: 은성)" value="${escapeHtml(savedNick())}">
+        <button class="mp-nick-btn save" id="mp-nick-save" type="button">저장</button>
+        <button class="mp-nick-btn cancel" id="mp-nick-cancel" type="button">취소</button>
+      </div>
+      <p class="mp-nick-hint">최대 12자 · 비우면 이메일 앞부분으로 표시돼요</p>
+    `;
+    const input = document.getElementById("mp-nick-input");
+    const saveBtn = document.getElementById("mp-nick-save");
+    const cancelBtn = document.getElementById("mp-nick-cancel");
+    if (saveBtn) saveBtn.onclick = saveNickEdit;
+    if (cancelBtn) cancelBtn.onclick = function () { mpEditing = false; renderAcctSheet(); };
+    if (input) {
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); saveNickEdit(); }
+        else if (e.key === "Escape") { e.preventDefault(); mpEditing = false; renderAcctSheet(); }
+      });
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+  }
+
+  function saveNickEdit() {
+    const input = document.getElementById("mp-nick-input");
+    const v = String(input ? input.value : "").replace(/\s+/g, " ").trim().slice(0, 12);
+    safeSet(NICK_KEY, v);
+    touch(NICK_KEY);
+    mpEditing = false;
+    setBadge("idle");
+    renderAcctSheet();
+    showToast(v ? "닉네임을 저장했어요" : "닉네임을 비웠어요");
+  }
+
   function renderAcctSheetIfOpen() {
+    if (mpEditing) return;   // 닉네임 입력 중이면 화면을 유지
     const m = document.getElementById("acct-modal");
     if (m && m.classList.contains("open")) renderAcctSheet();
   }
@@ -4446,6 +4779,7 @@ const Sync = (function () {
     close: closeAccount,
     syncNow: syncNow,
     logout: logout,
+    touch: touch,
     _debug: function () { return { session: session, meta: meta, state: state, keys: collectLocal() }; }
   };
 })();
