@@ -1200,6 +1200,12 @@ function fmtHM(ms) {
   return `${Math.floor(total / 60)}:${pad2(total % 60)}`;
 }
 
+// 1분 미만은 "42초", 그 이상은 "1:05" 로 보여 준다
+function fmtDur(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  return sec < 60 ? `${sec}초` : fmtHM(ms);
+}
+
 function safeGet(k) {
   try { return localStorage.getItem(k); } catch (e) { return null; }
 }
@@ -1726,9 +1732,9 @@ function renderTimer() {
 
   const sub = document.getElementById("timer-sub");
   if (st.running) {
-    sub.textContent = `${st.subject} · 이번 세션 ${fmtHM(total)} · 저장 전`;
+    sub.textContent = `${st.subject} · 이번 세션 ${fmtDur(total)} · 저장 전`;
   } else if (total > 0) {
-    sub.textContent = `${st.subject} · 저장 전 ${fmtHM(total)} · 이어서 하려면 시작`;
+    sub.textContent = `${st.subject} · 저장 전 ${fmtDur(total)} · 이어서 하려면 시작`;
   } else {
     sub.textContent = "과목을 고르고 시작을 눌러요";
   }
@@ -1769,7 +1775,7 @@ function renderTimerStats() {
       <div class="sb-track">
         <div class="sb-fill" style="width:${p.ms ? Math.max(3, Math.round((p.ms / maxSub) * 100)) : 0}%;background:${SUBJ_COLOR[p.name]};"></div>
       </div>
-      <span class="sb-time ${p.ms ? "" : "zero"}">${fmtHM(p.ms)}</span>
+      <span class="sb-time ${p.ms ? "" : "zero"}">${fmtDur(p.ms)}</span>
     </div>
   `).join("");
 
@@ -1785,7 +1791,7 @@ function renderTimerStats() {
         <div class="wk-track">
           <div class="wk-fill" style="width:${t ? Math.max(2, Math.round((t / maxDay) * 100)) : 0}%"></div>
         </div>
-        <span class="wk-time">${t ? fmtHM(t) : "–"}</span>
+        <span class="wk-time">${t ? fmtDur(t) : "–"}</span>
       </div>
     `;
   }).join("");
@@ -1831,7 +1837,7 @@ function saveTimerRecord() {
   st.startedAt = null;
   saveTimer(st);
   renderTimer();
-  showToast(`${subject} ${fmtHM(saved * 1000)} 기록 저장 완료 ✓`);
+  showToast(`${subject} ${fmtDur(saved * 1000)} 기록 저장 완료 ✓`);
 }
 
 function setTimerSubject(subj) {
@@ -2093,9 +2099,10 @@ document.addEventListener("click", (e) => {
 /* 타이머 화면 갱신 */
 function tickTimer() {
   const st = loadTimer();
-  if (st.running) {
-    document.getElementById("timer-display").textContent = fmtHMS(sessionMs(st));
-  }
+  if (!st.running) return;
+  const ms = sessionMs(st);
+  document.getElementById("timer-display").textContent = fmtHMS(ms);
+  document.getElementById("timer-sub").textContent = `${st.subject} · 이번 세션 ${fmtDur(ms)} · 저장 전`;
 }
 timerUI = setInterval(() => {
   if (document.getElementById("view-timer").classList.contains("active")) tickTimer();
