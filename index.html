@@ -1021,7 +1021,86 @@
     line-height: 1;
   }
   .plan-del:active { color: var(--pink); }
-</style>
+
+  /* 추천 루틴 칩 (탭해서 플래너에 추가) */
+  .plan-suggest {
+    margin: 0 0 12px;
+    padding: 10px 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(155deg, rgba(30, 215, 96, 0.07), rgba(56, 189, 248, 0.05) 55%, rgba(255, 255, 255, 0.015));
+    min-width: 0;
+  }
+  .suggest-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 2px 8px;
+  }
+  .suggest-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+  }
+  .suggest-hint {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .suggest-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .suggest-chips::-webkit-scrollbar { display: none; }
+  .suggest-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px 5px 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.1px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: left;
+    transition: background .15s ease, transform .1s ease, opacity .15s ease;
+  }
+  .suggest-chip:active { transform: scale(0.97); background: var(--surface-hover); }
+  .sc-badge {
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 3px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    letter-spacing: -0.2px;
+  }
+  .suggest-chip[data-subj="수학"] .sc-badge { background: var(--blue-soft); color: var(--blue); }
+  .suggest-chip[data-subj="영어"] .sc-badge { background: var(--pink-soft); color: #FF7488; }
+  .suggest-chip[data-subj="국어"] .sc-badge { background: var(--amber-soft); color: var(--amber); }
+  .suggest-chip[data-subj="통합과학"] .sc-badge { background: var(--green-soft); color: var(--green); }
+  .suggest-chip[data-subj="기타"] .sc-badge { background: var(--surface-hover); color: var(--ink-2); }
+  .suggest-chip.added { opacity: .48; }
+  .suggest-chip.added .sc-text { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .sc-done { color: var(--green); font-size: 11px; font-weight: 900; }
+  @media (min-width: 620px) {
+    .suggest-chips { flex-wrap: wrap; overflow-x: visible; }
+    .suggest-chip { white-space: normal; }
+  }
+</style> 
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -1148,6 +1227,14 @@
       <input class="plan-input" id="plan-input" type="text" placeholder="할 일을 입력해요" maxlength="80" enterkeyhint="done">
       <button class="add-btn" id="plan-add">＋ 추가</button>
     </div>
+
+    <section class="plan-suggest" aria-labelledby="suggest-title">
+      <div class="suggest-head">
+        <span class="suggest-title" id="suggest-title">✨ 추천 루틴</span>
+        <span class="suggest-hint">탭하면 바로 추가 · 옆으로 넘겨보세요</span>
+      </div>
+      <div class="suggest-chips" id="suggest-chips"></div>
+    </section>
 
     <div class="plan-list" id="plan-list"></div>
   </section>
@@ -1876,6 +1963,26 @@ const PLAN_PREFIX = "planner:";
 const PLAN_ID_KEY = "planner:id-seq";
 const planState = { date: dateKey(), items: [], saved: false };
 
+/* 추천 루틴: 12월 공부 계획(수학·영어·국어·통합과학)에 맞춘 현실적인 분량 */
+const PLAN_SUGGEST = [
+  { subject: "영어", text: "영어 독해 2지문 (빈칸·순서)" },
+  { subject: "영어", text: "영어 모고 독해 1세트 (듣기 제외 28문항)" },
+  { subject: "수학", text: "미적분Ⅰ 극한·미분 12제" },
+  { subject: "수학", text: "실력 UP 오답 1트랙 복습" },
+  { subject: "통합과학", text: "하이탑 통합과학 1소단원" },
+  { subject: "국어", text: "국어 문학 기출 2지문" },
+  { subject: "국어", text: "국어 독서(비문학) 2지문" }
+];
+
+function planTextKey(s) {
+  return String(s).replace(/\s+/g, "").toLowerCase();
+}
+
+function planHasText(text) {
+  const key = planTextKey(text);
+  return planState.items.some(it => planTextKey(it.text) === key);
+}
+
 function defaultPlanItems() {
   return [
     { id: "seed-1", text: "미적분Ⅰ(극한·연속, 미분계수) 12제", subject: "수학", done: false },
@@ -1917,6 +2024,21 @@ function newPlanId() {
   return "it-" + String(seq) + "-" + Math.random().toString(36).slice(2, 6);
 }
 
+function renderPlanSuggest() {
+  const box = document.getElementById("suggest-chips");
+  if (!box) return;
+  box.innerHTML = PLAN_SUGGEST.map((s, i) => {
+    const added = planHasText(s.text);
+    return `<button class="suggest-chip ${added ? "added" : ""}" type="button" data-suggest="${i}" data-subj="${s.subject}"` +
+      ` aria-pressed="${added ? "true" : "false"}"` +
+      ` aria-label="${escapeHtml(s.subject)} · ${escapeHtml(s.text)}${added ? ", 이미 추가됨" : " 플래너에 추가"}">` +
+      `<span class="sc-badge">${s.subject}</span>` +
+      `<span class="sc-text">${escapeHtml(s.text)}</span>` +
+      (added ? `<span class="sc-done" aria-hidden="true">✓</span>` : "") +
+      `</button>`;
+  }).join("");
+}
+
 function renderPlanner() {
   const dk = planState.date;
   const dt = parseDateKey(dk);
@@ -1935,6 +2057,8 @@ function renderPlanner() {
   document.getElementById("plan-note").textContent = items.length
     ? `${items.length}개 중 ${done}개 완료 · ${items.length - done}개 남았어요`
     : "할 일을 추가해 이 날의 계획을 세워 보세요.";
+
+  renderPlanSuggest();
 
   const list = document.getElementById("plan-list");
   if (!items.length) {
@@ -2010,6 +2134,29 @@ document.getElementById("plan-input").addEventListener("keydown", (e) => {
     e.preventDefault();
     addPlanItem();
   }
+});
+
+/* 추천 루틴 칩 → 선택한 날짜에 원터치 추가 (같은 항목은 중복 추가하지 않음) */
+document.getElementById("suggest-chips").addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-suggest]");
+  if (!chip) return;
+  const item = PLAN_SUGGEST[Number(chip.dataset.suggest)];
+  if (!item) return;
+
+  const isToday = planState.date === dateKey();
+  if (planHasText(item.text)) {
+    showToast(isToday ? "이미 오늘 목록에 있어요" : "이미 이 날 목록에 있어요");
+    return;
+  }
+
+  const id = newPlanId();
+  planState.items.push({ id: id, text: item.text, subject: item.subject, done: false });
+  persistPlan();
+  renderPlanner();
+  showToast("플래너에 추가했어요");
+
+  const row = document.querySelector(`.plan-item[data-id="${id}"]`);
+  if (row) row.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 document.getElementById("plan-list").addEventListener("click", (e) => {
