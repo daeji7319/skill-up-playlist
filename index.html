@@ -38,7 +38,7 @@
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.5;
     min-height: 100%;
   }
@@ -1644,6 +1644,219 @@
     cursor: pointer;
   }
   .pl-cancel:active { background: var(--surface-hover); }
+
+  /* ---------------------------------------------------------------
+     4탭 바 (360px·390px 모바일 폭에서도 한 줄 유지)
+     --------------------------------------------------------------- */
+  .tab { white-space: nowrap; min-width: 0; }
+  .tab > span:last-child { white-space: nowrap; }
+  @media (max-width: 380px) {
+    .tabbar { gap: 0; padding-left: 4px; padding-right: 4px; }
+    .tab { font-size: 10px; padding: 7px 0 5px; gap: 2px; }
+    .tab-ico { font-size: 17px; }
+  }
+
+  /* ---------------------------------------------------------------
+     오늘의 영단어
+     --------------------------------------------------------------- */
+  .vc-top {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #16161E 0%, #101016 100%);
+    padding: 15px 16px 14px;
+    margin-bottom: 12px;
+  }
+  .vc-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .vc-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: var(--ink-3); }
+  .vc-setname { margin-top: 3px; font-size: 17px; font-weight: 900; letter-spacing: -0.4px; white-space: nowrap; }
+  .vc-setname small { margin-left: 5px; font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: 0; }
+  .vc-nextbtn {
+    flex-shrink: 0;
+    border: 1px solid rgba(30, 215, 96, 0.35);
+    background: var(--green-soft);
+    color: var(--green);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 8px 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .vc-nextbtn:active { transform: scale(0.97); }
+  .vc-dots { display: flex; gap: 6px; margin: 12px 0 8px; }
+  .vc-dot { height: 5px; flex: 1; border-radius: 99px; background: rgba(255, 255, 255, 0.09); transition: background .2s ease; }
+  .vc-dot.on { background: var(--green); }
+  .vc-metarow { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .vc-metarow b { color: var(--ink-2); font-weight: 800; }
+
+  .vc-modes { display: flex; gap: 8px; margin-bottom: 12px; }
+  .vc-modebtn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 10px 0;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .vc-modebtn.active { background: var(--green-soft); border-color: rgba(30, 215, 96, 0.4); color: var(--green); }
+
+  .vc-list { display: grid; gap: 9px; }
+  .vc-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .vc-card.open { background: #14161C; border-color: rgba(56, 189, 248, 0.28); }
+  .vc-card.learned { border-color: rgba(30, 215, 96, 0.35); }
+  .vc-chead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .vc-word { font-size: 19px; font-weight: 900; letter-spacing: -0.3px; min-width: 0; overflow-wrap: anywhere; }
+  .vc-pos {
+    margin-left: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink-3);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    padding: 2px 6px;
+    vertical-align: 3px;
+  }
+  .vc-check {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-3);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 5px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .vc-check.on { background: var(--green-soft); border-color: rgba(30, 215, 96, 0.45); color: var(--green); }
+  .vc-mean { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .vc-card:not(.open) .vc-mean { filter: blur(6px); opacity: 0.5; user-select: none; }
+  .vc-hintline { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+  .vc-card.open .vc-hintline { display: none; }
+  .vc-exbox { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .vc-card.open .vc-exbox { display: block; }
+  .vc-ex { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+  .vc-exko { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+
+  .vc-primary {
+    width: 100%;
+    margin-top: 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--green);
+    color: #04120A;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 14px 0;
+    cursor: pointer;
+  }
+  .vc-primary:active { transform: scale(0.99); }
+  .vc-ghost {
+    width: 100%;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 14px;
+    padding: 12px 0;
+    cursor: pointer;
+  }
+  .vc-note { margin: 10px 2px 0; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
+
+  .vc-intro { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); padding: 16px; }
+  .vc-intro p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+  .vc-dir { display: flex; gap: 8px; margin-top: 14px; }
+  .vc-dirbtn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 0;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .vc-dirbtn.active { border-color: rgba(56, 189, 248, 0.45); background: var(--blue-soft); color: var(--blue); }
+
+  .vc-quizbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+  .vc-quizbar > span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vc-qbar { flex: 1; min-width: 0; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+  .vc-qbar > div { height: 100%; background: var(--green); border-radius: 99px; transition: width .25s ease; }
+  .vc-qcard {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #16161E 0%, #101016 100%);
+    padding: 18px 16px;
+  }
+  .vc-qk { font-size: 11px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.3px; }
+  .vc-qword { margin: 8px 0 16px; font-size: 27px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.25; overflow-wrap: anywhere; }
+  .vc-qword.ko { font-size: 22px; letter-spacing: -0.4px; }
+  .vc-opts { display: grid; gap: 8px; }
+  .vc-opt {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 12px 13px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, opacity .15s ease;
+    overflow-wrap: anywhere;
+  }
+  .vc-opt:active { background: rgba(255, 255, 255, 0.08); }
+  .vc-opt.correct { border-color: rgba(30, 215, 96, 0.6); background: var(--green-soft); color: #B9F7CE; }
+  .vc-opt.wrong { border-color: rgba(250, 45, 72, 0.55); background: var(--pink-soft); color: #FFC2CB; }
+  .vc-opt.dim { opacity: 0.45; }
+  .vc-opt:disabled { cursor: default; }
+  .vc-fb { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .vc-fb-t { font-size: 12px; font-weight: 900; }
+  .vc-fb-t.ok { color: var(--green); }
+  .vc-fb-t.no { color: var(--pink); }
+  .vc-fb-m { margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+  .vc-fb-m b { color: var(--ink); }
+  .vc-fb-k { color: var(--ink-3); }
+
+  .vc-result {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #16161E 0%, #101016 100%);
+    padding: 22px 16px;
+    text-align: center;
+  }
+  .vc-score { font-size: 46px; font-weight: 900; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .vc-score span { font-size: 20px; color: var(--ink-3); letter-spacing: 0; }
+  .vc-score-msg { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .vc-wrong { margin-top: 14px; }
+  .vc-wrong-h { margin-bottom: 8px; font-size: 11px; font-weight: 800; color: var(--ink-3); }
+  .vc-wrow { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 11px 12px; margin-bottom: 8px; }
+  .vc-wrow b { font-size: 14.5px; }
+  .vc-wrow span { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-2); }
+  .vc-wrow em { display: block; margin-top: 5px; font-style: normal; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
+
+  .mp-tile.wide { grid-column: 1 / -1; }
 </style> 
 </head>
 <body>
@@ -1812,6 +2025,11 @@
 
     <div class="plan-list" id="plan-list"></div>
   </section>
+
+  <!-- ================= 탭 4 · 영단어 ================= -->
+  <section class="view" id="view-vocab">
+    <div id="vc-root"></div>
+  </section>
 </div>
 
 <!-- 하단 고정 집중 사운드 미니 플레이어 (3탭 바 바로 위) -->
@@ -1842,6 +2060,9 @@
   </button>
   <button class="tab" data-tab="planner">
     <span class="tab-ico">📋</span><span>플래너</span>
+  </button>
+  <button class="tab" data-tab="vocab">
+    <span class="tab-ico">🔤</span><span>단어</span>
   </button>
 </nav>
 
@@ -3819,6 +4040,11 @@ const TABS = {
     title: "스터디 플래너",
     sub: "날짜별 할 일 체크 + 하루 달성률",
     send: false
+  },
+  vocab: {
+    title: "고2 필수 영단어",
+    sub: "매일 5단어 암기 → 4지선다 테스트",
+    send: false
   }
 };
 const TAB_KEY = "ui:tab";
@@ -3837,6 +4063,7 @@ function setTab(name) {
 
   if (name === "timer") renderTimer();
   if (name === "planner") renderPlanner();
+  if (name === "vocab") renderVocab();
   window.scrollTo(0, 0);
 }
 
@@ -3894,6 +4121,12 @@ setInterval(() => {
   lastSeenDay = now;
   if (document.getElementById("view-timer").classList.contains("active")) renderTimer();
   if (document.getElementById("view-planner").classList.contains("active")) renderPlanner();
+  if (document.getElementById("view-vocab").classList.contains("active")) {
+    vocabDay = loadVocabDay();
+    vocabReveal = {};
+    vocabQuiz = null;
+    renderVocab();
+  }
 }, 30000);
 
 /* 홈 화면으로 내려갔다 왔을 때: iOS 가 멈춰 둔 사운드를 이어서 */
@@ -3911,6 +4144,10 @@ document.addEventListener("visibilitychange", () => {
   if (now !== lastSeenDay) lastSeenDay = now;
   if (document.getElementById("view-timer").classList.contains("active")) renderTimer();
   if (document.getElementById("view-planner").classList.contains("active")) renderPlanner();
+  if (document.getElementById("view-vocab").classList.contains("active")) {
+    vocabDay = loadVocabDay();
+    renderVocab();
+  }
   checkPeriod();
 });
 
@@ -3933,7 +4170,7 @@ const Sync = (function () {
   const META_KEY = "sync:meta";     // { localStorageKey: 마지막 변경 시각(ms) }
   const STATE_KEY = "sync:state";   // { lastSync, lastError }
 
-  const PREFIXES = ["studylog:", "planner:", "status:", "ans:", "note:", "profile:"];
+  const PREFIXES = ["studylog:", "planner:", "status:", "ans:", "note:", "profile:", "vocab:"];
   const EXACT_KEYS = ["sound:current", "sound:vol"];
   const PHOTO_PREFIX = "photo:";
   const PHOTO_MAX_CHARS = 100 * 1024;   // 100KB 이하 사진만 함께 동기화
@@ -4151,6 +4388,23 @@ const Sync = (function () {
       }
       return pickNewer(lv, rv, lts, rts);
     }
+    // 영단어: 외운 단어는 합집합, 세트별 테스트 최고 점수는 더 높은 쪽
+    if (k.indexOf("vocab:") === 0) {
+      const a = parseObj(lv), b = parseObj(rv);
+      if (!a || !b) return pickNewer(lv, rv, lts, rts);
+      const learned = {};
+      [a.learned, b.learned].forEach(function (o) {
+        if (o && typeof o === "object") Object.keys(o).forEach(function (w) { if (o[w]) learned[w] = 1; });
+      });
+      const best = {};
+      [a.best, b.best].forEach(function (o) {
+        if (o && typeof o === "object") Object.keys(o).forEach(function (n) {
+          best[n] = Math.max(Number(best[n]) || 0, Number(o[n]) || 0);
+        });
+      });
+      const off = Math.max(Number(a.off) || 0, Number(b.off) || 0);
+      return { value: JSON.stringify({ off: off, learned: learned, best: best }), ts: Math.max(lts, rts) };
+    }
     // 상태·정답·사운드 설정: 더 최근에 바뀐 쪽
     return pickNewer(lv, rv, lts, rts);
   }
@@ -4234,6 +4488,10 @@ const Sync = (function () {
         planState.items = loaded.items;
         planState.saved = loaded.saved;
         renderPlanner();
+      }
+      if (document.getElementById("view-vocab").classList.contains("active")) {
+        vocabDay = loadVocabDay();
+        renderVocab();
       }
       if (document.getElementById("acct-modal").classList.contains("open")) renderAcctSheet();
     } catch (e) {}
@@ -4478,6 +4736,10 @@ const Sync = (function () {
     const notes = loadNotes();
     const trackDone = notes.filter(function (n) { return getUserStatus(n) === "done"; }).length;
     const periodsDone = loadPeriodDone().filter(function (k) { return k !== "b"; }).length;
+    const vBase = vocabBaseSetNo();
+    const vBest = vocabBestOf(vBase);
+    const vLearned = vocabLearnedCount(VOCAB_SETS[vBase]);
+    const vTotal = vocabOverall();
     const keys = collectLocal();
     const bytes = JSON.stringify(keys).length;
     const count = Object.keys(keys).length;
@@ -4533,6 +4795,10 @@ const Sync = (function () {
         <div class="mp-tile">
           <div class="mp-tile-k">오늘 완료한 교시</div>
           <div class="mp-tile-v" id="mp-periods">${periodsDone}<em>/ 4교시</em></div>
+        </div>
+        <div class="mp-tile wide">
+          <div class="mp-tile-k">오늘 단어 테스트</div>
+          <div class="mp-tile-v" id="mp-vocab">${vBest != null ? vBest + "/5" : "—"}<em>오늘 ${vLearned}개 외움 · 누적 ${vTotal}단어</em></div>
         </div>
       </div>
 
@@ -4784,6 +5050,616 @@ const Sync = (function () {
   };
 })();
 
+/* =====================================================================
+   오늘의 영단어 · 고2 전국연합학력평가 / 수능 모의고사 독해 빈출 5단어
+   ---------------------------------------------------------------------
+   - 날짜(YYYY-MM-DD)마다 35세트 중 한 세트(5단어)가 자동 배정된다
+   - 암기 카드(블라인드 토글 + 외웠음) / 4지선다 테스트(영→한·한→영)
+   - 저장: vocab:YYYY-MM-DD  { off, learned, best }  →  PREFIXES 로 동기화
+   ===================================================================== */
+const VOCAB_SETS = [
+  [
+    { w: "ambiguous", p: "형", m: "모호한, 애매한", e: "The ambiguous wording of the contract caused disputes.", k: "계약서의 모호한 표현이 분쟁을 일으켰다." },
+    { w: "compensate", p: "동", m: "보상하다, 만회하다", e: "The company compensated residents for the noise damage.", k: "그 회사는 소음 피해에 대해 주민들에게 보상했다." },
+    { w: "deteriorate", p: "동", m: "악화되다, 나빠지다", e: "Air quality deteriorates rapidly as traffic increases.", k: "교통량이 늘면 대기 질은 빠르게 악화된다." },
+    { w: "inevitable", p: "형", m: "불가피한, 피할 수 없는", e: "Some conflict is inevitable when teams share limited resources.", k: "팀이 한정된 자원을 나눌 때 어느 정도의 갈등은 불가피하다." },
+    { w: "plausible", p: "형", m: "그럴듯한, 타당해 보이는", e: "Her explanation sounded plausible but lacked evidence.", k: "그녀의 설명은 그럴듯했지만 근거가 부족했다." }
+  ],
+  [
+    { w: "profound", p: "형", m: "심오한, 깊은", e: "The invention had a profound effect on daily life.", k: "그 발명은 일상생활에 깊은 영향을 미쳤다." },
+    { w: "reluctant", p: "형", m: "꺼리는, 마지못해 하는", e: "Many workers are reluctant to share their personal data.", k: "많은 직장인이 개인 정보 공유를 꺼린다." },
+    { w: "substantial", p: "형", m: "상당한, 실질적인", e: "The project requires a substantial amount of funding.", k: "그 사업에는 상당한 양의 자금이 필요하다." },
+    { w: "vulnerable", p: "형", m: "취약한, 상처받기 쉬운", e: "Young trees are vulnerable to sudden frost.", k: "어린 나무는 갑작스러운 서리에 취약하다." },
+    { w: "coherent", p: "형", m: "일관성 있는, 논리 정연한", e: "A good essay presents a coherent argument.", k: "좋은 글은 일관성 있는 논증을 제시한다." }
+  ],
+  [
+    { w: "discrepancy", p: "명", m: "불일치, 차이", e: "There is a discrepancy between the two reports.", k: "두 보고서 사이에는 불일치가 있다." },
+    { w: "fluctuate", p: "동", m: "변동하다, 오르내리다", e: "Prices fluctuate with seasonal demand.", k: "가격은 계절 수요에 따라 오르내린다." },
+    { w: "inherent", p: "형", m: "내재된, 고유의", e: "Every method has inherent limitations.", k: "모든 방법에는 내재된 한계가 있다." },
+    { w: "mitigate", p: "동", m: "완화하다, 경감하다", e: "Planting trees can mitigate urban heat.", k: "나무를 심는 것은 도시의 더위를 완화할 수 있다." },
+    { w: "perpetual", p: "형", m: "영구적인, 끊임없는", e: "The farm struggles with a perpetual shortage of water.", k: "그 농장은 끊임없는 물 부족으로 어려움을 겪는다." }
+  ],
+  [
+    { w: "prevalent", p: "형", m: "널리 퍼진, 만연한", e: "Smartphone use is prevalent among teenagers.", k: "스마트폰 사용은 십 대들 사이에 널리 퍼져 있다." },
+    { w: "scrutinize", p: "동", m: "면밀히 조사하다", e: "Investors scrutinized the company's financial records.", k: "투자자들은 그 회사의 재무 기록을 면밀히 조사했다." },
+    { w: "ubiquitous", p: "형", m: "어디에나 있는", e: "Advertising has become ubiquitous in public spaces.", k: "광고는 공공장소 어디에서나 볼 수 있게 되었다." },
+    { w: "allocate", p: "동", m: "배분하다, 할당하다", e: "The city allocated more funds to public libraries.", k: "시는 공공도서관에 더 많은 예산을 배분했다." },
+    { w: "pragmatic", p: "형", m: "실용적인", e: "We need a pragmatic solution rather than a perfect one.", k: "우리에게는 완벽한 해결책보다 실용적인 해결책이 필요하다." }
+  ],
+  [
+    { w: "attribute", p: "동", m: "~의 탓으로 돌리다; 속성", e: "Scientists attribute the rise in temperatures to human activity.", k: "과학자들은 기온 상승을 인간 활동의 탓으로 돌린다." },
+    { w: "compromise", p: "명", m: "타협(하다)", e: "Both sides had to compromise to reach an agreement.", k: "양측은 합의에 이르기 위해 타협해야 했다." },
+    { w: "contend", p: "동", m: "주장하다, 맞서다", e: "Some critics contend that the policy is too costly.", k: "일부 비평가들은 그 정책에 비용이 너무 많이 든다고 주장한다." },
+    { w: "counterpart", p: "명", m: "대응물, 상대방", e: "The Korean firm signed a deal with its Japanese counterpart.", k: "그 한국 기업은 일본의 대응 기업과 계약을 맺었다." },
+    { w: "cultivate", p: "동", m: "기르다, 재배하다", e: "Reading widely helps cultivate critical thinking.", k: "폭넓게 읽는 것은 비판적 사고를 기르는 데 도움이 된다." }
+  ],
+  [
+    { w: "diminish", p: "동", m: "줄어들다, 감소시키다", e: "Public trust diminished after the scandal.", k: "그 스캔들 이후 대중의 신뢰가 줄어들었다." },
+    { w: "empirical", p: "형", m: "경험적인, 실증적인", e: "The theory is supported by empirical data.", k: "그 이론은 실증적 자료로 뒷받침된다." },
+    { w: "endeavor", p: "명", m: "노력(하다)", e: "The team's endeavor to reduce waste paid off.", k: "낭비를 줄이려는 팀의 노력은 결실을 맺었다." },
+    { w: "facilitate", p: "동", m: "촉진하다, 용이하게 하다", e: "Online platforms facilitate communication across borders.", k: "온라인 플랫폼은 국경을 넘는 소통을 촉진한다." },
+    { w: "foster", p: "동", m: "조장하다, 육성하다", e: "Group projects foster cooperation among students.", k: "모둠 프로젝트는 학생들 사이의 협력을 길러 준다." }
+  ],
+  [
+    { w: "implication", p: "명", m: "함의, (파생된) 영향", e: "The study has serious implications for public health.", k: "그 연구는 공중 보건에 중대한 함의를 지닌다." },
+    { w: "indispensable", p: "형", m: "필수적인, 없어서는 안 될", e: "Clean water is indispensable for any community.", k: "깨끗한 물은 어떤 공동체에도 필수적이다." },
+    { w: "leverage", p: "동", m: "활용하다; 지렛대", e: "Small firms can leverage social media to reach customers.", k: "작은 기업은 소셜 미디어를 활용해 고객에게 다가갈 수 있다." },
+    { w: "manifest", p: "동", m: "나타내다, 드러내다", e: "Stress often manifests as physical symptoms.", k: "스트레스는 흔히 신체적 증상으로 나타난다." },
+    { w: "obscure", p: "형", m: "모호한; 가리다", e: "Technical terms obscure the main point of the text.", k: "전문 용어는 글의 핵심을 가린다." }
+  ],
+  [
+    { w: "paradox", p: "명", m: "역설, 모순", e: "It is a paradox that isolation can increase online connection.", k: "고립이 오히려 온라인 연결을 늘릴 수 있다는 것은 역설이다." },
+    { w: "perceive", p: "동", m: "인식하다, 여기다", e: "People perceive silence differently depending on context.", k: "사람들은 상황에 따라 침묵을 다르게 인식한다." },
+    { w: "reinforce", p: "동", m: "강화하다", e: "Repetition reinforces what we learn.", k: "반복은 우리가 배운 것을 강화한다." },
+    { w: "speculate", p: "동", m: "추측하다, 심사숙고하다", e: "Experts speculate that the trend will continue.", k: "전문가들은 그 추세가 계속될 것이라고 추측한다." },
+    { w: "sustain", p: "동", m: "유지하다, 지속시키다", e: "It is hard to sustain attention without breaks.", k: "휴식 없이 집중을 유지하기는 어렵다." }
+  ],
+  [
+    { w: "accumulate", p: "동", m: "축적하다, 쌓이다", e: "Plastic waste accumulates in the ocean.", k: "플라스틱 쓰레기는 바다에 쌓인다." },
+    { w: "adequate", p: "형", m: "충분한, 적절한", e: "The shelter provides adequate space for each family.", k: "그 보호소는 가족마다 충분한 공간을 제공한다." },
+    { w: "advocate", p: "동", m: "옹호하다; 지지자", e: "The report advocates stricter emission standards.", k: "그 보고서는 더 엄격한 배출 기준을 옹호한다." },
+    { w: "aesthetic", p: "형", m: "미적인, 미학의", e: "The building was praised for its aesthetic value.", k: "그 건물은 미적 가치를 인정받았다." },
+    { w: "alleviate", p: "동", m: "완화하다, 덜어 주다", e: "A short walk can alleviate mild stress.", k: "짧은 산책은 가벼운 스트레스를 덜어 줄 수 있다." }
+  ],
+  [
+    { w: "analogy", p: "명", m: "유추, 비유", e: "The teacher explained the brain using the analogy of a computer.", k: "교사는 컴퓨터에 비유해 뇌를 설명했다." },
+    { w: "anticipate", p: "동", m: "예상하다, 기대하다", e: "Retailers anticipate a rise in demand before holidays.", k: "소매업체들은 휴일 전 수요 증가를 예상한다." },
+    { w: "arbitrary", p: "형", m: "자의적인, 임의의", e: "The rule seemed arbitrary and unfair to many.", k: "그 규칙은 많은 이에게 자의적이고 불공정해 보였다." },
+    { w: "articulate", p: "동", m: "명확히 표현하다; 명료한", e: "She articulated her concerns calmly.", k: "그녀는 자신의 우려를 차분하게 표현했다." },
+    { w: "assess", p: "동", m: "평가하다, 산정하다", e: "It is difficult to assess the long-term impact now.", k: "지금 장기적 영향을 평가하기는 어렵다." }
+  ],
+  [
+    { w: "assumption", p: "명", m: "가정, 전제", e: "The plan rests on the assumption that demand will grow.", k: "그 계획은 수요가 늘 것이라는 가정에 기초한다." },
+    { w: "autonomy", p: "명", m: "자율성, 자치", e: "Flexible hours give workers greater autonomy.", k: "유연 근무는 근로자에게 더 큰 자율성을 준다." },
+    { w: "bias", p: "명", m: "편향, 편견", e: "The survey was criticized for its sampling bias.", k: "그 설문은 표본 편향으로 비판받았다." },
+    { w: "bolster", p: "동", m: "강화하다, 지지하다", e: "New evidence bolstered the original claim.", k: "새로운 증거가 원래 주장을 강화했다." },
+    { w: "commodity", p: "명", m: "상품, 원자재", e: "Clean air is becoming a scarce commodity.", k: "깨끗한 공기는 점점 희소한 상품이 되고 있다." }
+  ],
+  [
+    { w: "compelling", p: "형", m: "설득력 있는, 강력한", e: "The documentary offers compelling evidence of change.", k: "그 다큐멘터리는 변화에 대한 설득력 있는 증거를 제시한다." },
+    { w: "comprehensive", p: "형", m: "포괄적인, 종합적인", e: "The library holds a comprehensive collection of maps.", k: "그 도서관은 포괄적인 지도 컬렉션을 갖추고 있다." },
+    { w: "conceive", p: "동", m: "상상하다, 착상하다", e: "It is hard to conceive of life without electricity.", k: "전기 없는 삶을 상상하기는 어렵다." },
+    { w: "condense", p: "동", m: "압축하다, 요약하다", e: "The author condensed years of research into one chapter.", k: "저자는 수년간의 연구를 한 장으로 요약했다." },
+    { w: "confine", p: "동", m: "제한하다, 가두다", e: "Discussion was confined to the main topic.", k: "논의는 주요 주제로 제한되었다." }
+  ],
+  [
+    { w: "conform", p: "동", m: "따르다, 순응하다", e: "Teenagers often conform to peer expectations.", k: "십 대들은 흔히 또래의 기대에 순응한다." },
+    { w: "consensus", p: "명", m: "합의, 일치된 의견", e: "There is a growing consensus on the need for reform.", k: "개혁의 필요성에 대한 합의가 커지고 있다." },
+    { w: "constitute", p: "동", m: "구성하다, 차지하다", e: "Women constitute half of the workforce.", k: "여성이 노동력의 절반을 구성한다." },
+    { w: "contradict", p: "동", m: "반박하다, 모순되다", e: "The results contradict earlier findings.", k: "그 결과는 이전 연구 결과와 모순된다." },
+    { w: "controversy", p: "명", m: "논란, 논쟁", e: "The decision sparked controversy among residents.", k: "그 결정은 주민들 사이에서 논란을 일으켰다." }
+  ],
+  [
+    { w: "conventional", p: "형", m: "전통적인, 관습적인", e: "Conventional farming uses large amounts of water.", k: "전통적 농법은 많은 양의 물을 쓴다." },
+    { w: "convey", p: "동", m: "전달하다, 표현하다", e: "Colors can convey emotions more quickly than words.", k: "색은 말보다 빨리 감정을 전달할 수 있다." },
+    { w: "correlate", p: "동", m: "상관관계가 있다", e: "Higher income does not always correlate with happiness.", k: "높은 소득이 항상 행복과 상관관계가 있는 것은 아니다." },
+    { w: "credible", p: "형", m: "신뢰할 만한", e: "We need credible sources before publishing the claim.", k: "그 주장을 발표하기 전에 신뢰할 만한 출처가 필요하다." },
+    { w: "cumulative", p: "형", m: "누적된, 점증하는", e: "The cumulative effect of small habits can be huge.", k: "작은 습관이 쌓인 효과는 클 수 있다." }
+  ],
+  [
+    { w: "curb", p: "동", m: "억제하다, 제한하다", e: "The city curbed traffic in the old district.", k: "시는 구도심의 통행을 제한했다." },
+    { w: "deliberate", p: "형", m: "의도적인, 신중한", e: "The omission appeared to be deliberate.", k: "그 누락은 의도적인 것으로 보였다." },
+    { w: "denote", p: "동", m: "나타내다, 의미하다", e: "In this chart, red denotes a decline.", k: "이 차트에서 빨간색은 감소를 나타낸다." },
+    { w: "derive", p: "동", m: "얻다, 유래하다", e: "Many medicines derive from plants.", k: "많은 의약품이 식물에서 유래한다." },
+    { w: "deviate", p: "동", m: "벗어나다, 일탈하다", e: "The pilot deviated from the planned route.", k: "조종사는 계획된 항로에서 벗어났다." }
+  ],
+  [
+    { w: "devise", p: "동", m: "고안하다, 착안하다", e: "Engineers devised a cheaper way to purify water.", k: "엔지니어들은 물을 정화하는 더 저렴한 방법을 고안했다." },
+    { w: "differentiate", p: "동", m: "구별하다, 차별화하다", e: "Young children cannot always differentiate fact from fiction.", k: "어린아이는 사실과 허구를 항상 구별하지 못한다." },
+    { w: "disclose", p: "동", m: "공개하다, 밝히다", e: "The company refused to disclose the details.", k: "그 회사는 세부 사항을 공개하기를 거부했다." },
+    { w: "distort", p: "동", m: "왜곡하다", e: "Selective quoting can distort the speaker's meaning.", k: "선별적 인용은 발화자의 의미를 왜곡할 수 있다." },
+    { w: "diverse", p: "형", m: "다양한", e: "The city is home to diverse cultures.", k: "그 도시에는 다양한 문화가 있다." }
+  ],
+  [
+    { w: "domain", p: "명", m: "영역, 분야", e: "Genetics lies outside my domain of expertise.", k: "유전학은 내 전문 영역 밖이다." },
+    { w: "dubious", p: "형", m: "의심스러운, 미심쩍은", e: "The claim rests on dubious evidence.", k: "그 주장은 의심스러운 증거에 근거한다." },
+    { w: "elicit", p: "동", m: "이끌어내다, 유도하다", e: "The question elicited a long silence.", k: "그 질문은 긴 침묵을 이끌어냈다." },
+    { w: "embody", p: "동", m: "구현하다, 체현하다", e: "The design embodies the values of simplicity.", k: "그 디자인은 단순함이라는 가치를 구현한다." },
+    { w: "emerge", p: "동", m: "나타나다, 부상하다", e: "New patterns emerged from the data.", k: "데이터에서 새로운 패턴이 나타났다." }
+  ],
+  [
+    { w: "entail", p: "동", m: "수반하다, 필요로 하다", e: "The job entails frequent travel.", k: "그 일은 잦은 출장을 수반한다." },
+    { w: "equivalent", p: "형", m: "동등한; 상당물", e: "One hour of sleep is not equivalent to an hour of rest.", k: "한 시간의 수면이 한 시간의 휴식과 동등하지는 않다." },
+    { w: "exaggerate", p: "동", m: "과장하다", e: "Headlines often exaggerate minor findings.", k: "헤드라인은 흔히 사소한 발견을 과장한다." },
+    { w: "exceed", p: "동", m: "초과하다, 능가하다", e: "Demand exceeded supply during the sale.", k: "세일 기간에 수요가 공급을 초과했다." },
+    { w: "explicit", p: "형", m: "명시적인, 분명한", e: "The instructions were explicit about the deadline.", k: "안내문은 마감일에 대해 명시적이었다." }
+  ],
+  [
+    { w: "exploit", p: "동", m: "이용하다, 착취하다", e: "Some apps exploit users' attention.", k: "일부 앱은 사용자의 주의를 이용한다." },
+    { w: "extensive", p: "형", m: "광범위한, 방대한", e: "The museum has an extensive collection of ceramics.", k: "그 박물관은 방대한 도자기 컬렉션을 갖추고 있다." },
+    { w: "feasible", p: "형", m: "실행 가능한", e: "The plan is feasible only with outside help.", k: "그 계획은 외부 도움 없이는 실행 가능하지 않다." },
+    { w: "fragment", p: "명", m: "파편, 단편", e: "Only a fragment of the original text survives.", k: "원문의 단편만이 남아 있다." },
+    { w: "fundamental", p: "형", m: "근본적인", e: "Trust is fundamental to any relationship.", k: "신뢰는 모든 관계의 근본이다." }
+  ],
+  [
+    { w: "hierarchy", p: "명", m: "위계, 계층", e: "In a strict hierarchy, ideas rarely flow upward.", k: "엄격한 위계에서는 아이디어가 위로 흐르기 어렵다." },
+    { w: "hypothesis", p: "명", m: "가설", e: "The hypothesis was tested in three experiments.", k: "그 가설은 세 번의 실험에서 검증되었다." },
+    { w: "illuminate", p: "동", m: "밝히다, 조명하다", e: "The findings illuminate how memory works.", k: "그 발견은 기억이 어떻게 작동하는지 밝혀 준다." },
+    { w: "impartial", p: "형", m: "공정한, 편파적이지 않은", e: "A judge must remain impartial.", k: "판사는 공정함을 유지해야 한다." },
+    { w: "implement", p: "동", m: "시행하다, 실행하다", e: "The school implemented a new attendance policy.", k: "그 학교는 새로운 출석 정책을 시행했다." }
+  ],
+  [
+    { w: "implicit", p: "형", m: "암묵적인, 내포된", e: "There was an implicit warning in his tone.", k: "그의 말투에는 암묵적인 경고가 있었다." },
+    { w: "incentive", p: "명", m: "유인, 장려책", e: "Tax benefits provide an incentive to save energy.", k: "세제 혜택은 에너지 절약의 유인을 제공한다." },
+    { w: "incorporate", p: "동", m: "통합하다, 포함하다", e: "The recipe incorporates local ingredients.", k: "그 요리법은 지역 식재료를 포함한다." },
+    { w: "indifferent", p: "형", m: "무관심한", e: "Voters seemed indifferent to the debate.", k: "유권자들은 그 논쟁에 무관심해 보였다." },
+    { w: "induce", p: "동", m: "유도하다, 초래하다", e: "Loud music can induce stress.", k: "큰 음악 소리는 스트레스를 유발할 수 있다." }
+  ],
+  [
+    { w: "infer", p: "동", m: "추론하다, 유추하다", e: "From the data we can infer a clear trend.", k: "그 자료로부터 우리는 뚜렷한 추세를 추론할 수 있다." },
+    { w: "innovative", p: "형", m: "혁신적인", e: "The startup proposed an innovative delivery system.", k: "그 스타트업은 혁신적인 배송 시스템을 제안했다." },
+    { w: "integrate", p: "동", m: "통합하다, 통합되다", e: "The program integrates art into science classes.", k: "그 프로그램은 미술을 과학 수업에 통합한다." },
+    { w: "interpret", p: "동", m: "해석하다", e: "Different readers interpret the ending differently.", k: "독자마다 결말을 다르게 해석한다." },
+    { w: "intervene", p: "동", m: "개입하다", e: "The government intervened to stabilize prices.", k: "정부는 물가를 안정시키기 위해 개입했다." }
+  ],
+  [
+    { w: "intrinsic", p: "형", m: "내재적인, 본질적인", e: "Curiosity has intrinsic value for learning.", k: "호기심은 학습에 본질적 가치가 있다." },
+    { w: "intuition", p: "명", m: "직관", e: "Her intuition told her the plan was risky.", k: "그녀의 직관은 그 계획이 위험하다고 말했다." },
+    { w: "justify", p: "동", m: "정당화하다", e: "The results do not justify the cost.", k: "그 결과는 비용을 정당화하지 못한다." },
+    { w: "legitimate", p: "형", m: "정당한, 합법적인", e: "Consumers have a legitimate right to know.", k: "소비자는 알 정당한 권리가 있다." },
+    { w: "magnitude", p: "명", m: "규모, 중요성", e: "Few understood the magnitude of the problem.", k: "문제의 규모를 이해한 사람은 거의 없었다." }
+  ],
+  [
+    { w: "manipulate", p: "동", m: "조작하다, 다루다", e: "Images can be manipulated to mislead viewers.", k: "이미지는 시청자를 오도하도록 조작될 수 있다." },
+    { w: "marginal", p: "형", m: "미미한, 주변의", e: "The change had only a marginal effect on sales.", k: "그 변화는 매출에 미미한 영향만 주었다." },
+    { w: "mechanism", p: "명", m: "메커니즘, 기제", e: "The body has several mechanisms for cooling itself.", k: "몸에는 스스로 열을 식히는 여러 기제가 있다." },
+    { w: "mediate", p: "동", m: "중재하다, 매개하다", e: "A third party mediated the dispute.", k: "제3자가 그 분쟁을 중재했다." },
+    { w: "modify", p: "동", m: "수정하다, 변형하다", e: "The design was modified after user feedback.", k: "사용자 피드백 후 디자인이 수정되었다." }
+  ],
+  [
+    { w: "mutual", p: "형", m: "상호의, 공동의", e: "The partnership is based on mutual respect.", k: "그 협력 관계는 상호 존중에 기초한다." },
+    { w: "negate", p: "동", m: "무효화하다, 부정하다", e: "One error can negate the value of the whole study.", k: "한 가지 오류가 연구 전체의 가치를 무효화할 수 있다." },
+    { w: "notion", p: "명", m: "개념, 관념", e: "The notion of privacy is changing.", k: "프라이버시라는 개념이 변하고 있다." },
+    { w: "objective", p: "형", m: "객관적인; 목표", e: "A referee must stay objective.", k: "심판은 객관성을 유지해야 한다." },
+    { w: "offset", p: "동", m: "상쇄하다", e: "Higher fees offset the savings on fuel.", k: "더 높은 수수료가 연료비 절감을 상쇄했다." }
+  ],
+  [
+    { w: "optimal", p: "형", m: "최적의", e: "Plants grow best at optimal temperatures.", k: "식물은 최적의 온도에서 가장 잘 자란다." },
+    { w: "paradigm", p: "명", m: "패러다임, 이론적 틀", e: "The discovery shifted the scientific paradigm.", k: "그 발견은 과학적 패러다임을 바꿔 놓았다." },
+    { w: "persist", p: "동", m: "지속되다, 고집하다", e: "The misunderstanding persisted for years.", k: "그 오해는 수년간 지속되었다." },
+    { w: "phenomenon", p: "명", m: "현상", e: "Social media is a global phenomenon.", k: "소셜 미디어는 세계적인 현상이다." },
+    { w: "preceding", p: "형", m: "선행하는, 앞서는", e: "The preceding chapter explains the theory.", k: "앞선 장에서 그 이론을 설명한다." }
+  ],
+  [
+    { w: "predominant", p: "형", m: "지배적인, 우세한", e: "Gray is the predominant color in the city.", k: "회색은 그 도시의 지배적인 색이다." },
+    { w: "preliminary", p: "형", m: "예비의, 사전의", e: "Preliminary results look promising.", k: "예비 결과는 유망해 보인다." },
+    { w: "presumption", p: "명", m: "추정, 가정", e: "The ruling was based on a false presumption.", k: "그 판결은 잘못된 추정에 근거했다." },
+    { w: "prevail", p: "동", m: "만연하다, 우세하다", e: "Old habits prevail even after reform.", k: "개혁 이후에도 오래된 관습이 만연하다." },
+    { w: "prohibit", p: "동", m: "금지하다", e: "The law prohibits dumping waste in rivers.", k: "그 법은 하천에 폐기물을 버리는 것을 금지한다." }
+  ],
+  [
+    { w: "prominent", p: "형", m: "두드러진, 저명한", e: "She became a prominent voice in the field.", k: "그녀는 그 분야에서 저명한 목소리가 되었다." },
+    { w: "prospect", p: "명", m: "전망, 가능성", e: "The prospect of remote work attracts many graduates.", k: "재택근무의 가능성이 많은 졸업생을 끈다." },
+    { w: "provoke", p: "동", m: "유발하다, 도발하다", e: "The remark provoked an angry response.", k: "그 발언은 분노한 반응을 유발했다." },
+    { w: "pursue", p: "동", m: "추구하다, 뒤쫓다", e: "He decided to pursue a career in research.", k: "그는 연구 분야의 경력을 추구하기로 했다." },
+    { w: "rational", p: "형", m: "합리적인, 이성적인", e: "Fear is not always rational.", k: "두려움이 항상 합리적인 것은 아니다." }
+  ],
+  [
+    { w: "reciprocate", p: "동", m: "보답하다, 응대하다", e: "She reciprocated his kindness with a gift.", k: "그녀는 선물로 그의 친절에 보답했다." },
+    { w: "reconcile", p: "동", m: "화해시키다, 조화시키다", e: "It is hard to reconcile growth with conservation.", k: "성장과 보존을 조화시키기는 어렵다." },
+    { w: "redundant", p: "형", m: "불필요한, 중복된", e: "The second paragraph is redundant.", k: "두 번째 단락은 불필요하다." },
+    { w: "refute", p: "동", m: "반박하다, 논박하다", e: "Later studies refuted the earlier conclusion.", k: "후속 연구들이 앞선 결론을 반박했다." },
+    { w: "regulate", p: "동", m: "규제하다, 조절하다", e: "The body regulates its temperature automatically.", k: "몸은 체온을 자동으로 조절한다." }
+  ],
+  [
+    { w: "relevant", p: "형", m: "관련 있는, 적절한", e: "Please attach only relevant documents.", k: "관련 있는 서류만 첨부해 주세요." },
+    { w: "render", p: "동", m: "~하게 만들다, 제공하다", e: "Heavy rain rendered the road impassable.", k: "폭우가 도로를 지나갈 수 없게 만들었다." },
+    { w: "resilient", p: "형", m: "회복력 있는", e: "Coral reefs are less resilient than we thought.", k: "산호초는 우리가 생각했던 것보다 회복력이 낮다." },
+    { w: "restrain", p: "동", m: "억제하다, 제지하다", e: "She could hardly restrain her laughter.", k: "그녀는 웃음을 억제하기 힘들었다." },
+    { w: "retain", p: "동", m: "유지하다, 보유하다", e: "The soil retains moisture well.", k: "그 토양은 수분을 잘 보유한다." }
+  ],
+  [
+    { w: "rigid", p: "형", m: "경직된, 엄격한", e: "A rigid schedule leaves no room for creativity.", k: "경직된 일정은 창의성을 위한 여지를 남기지 않는다." },
+    { w: "robust", p: "형", m: "견고한, 강력한", e: "The system proved robust under heavy use.", k: "그 시스템은 과도한 사용에도 견고함을 입증했다." },
+    { w: "sophisticated", p: "형", m: "정교한, 세련된", e: "Modern cameras use sophisticated sensors.", k: "현대 카메라는 정교한 센서를 사용한다." },
+    { w: "stagnant", p: "형", m: "침체된, 정체된", e: "Wages have remained stagnant for a decade.", k: "임금은 10년째 정체되어 있다." },
+    { w: "subtle", p: "형", m: "미묘한, 미세한", e: "There is a subtle difference between the two words.", k: "두 단어 사이에는 미묘한 차이가 있다." }
+  ],
+  [
+    { w: "susceptible", p: "형", m: "취약한, 영향을 받기 쉬운", e: "Children are more susceptible to infection.", k: "어린이는 감염에 더 취약하다." },
+    { w: "tangible", p: "형", m: "실체적인, 유형의", e: "The policy brought tangible benefits to farmers.", k: "그 정책은 농민들에게 실질적인 이익을 가져왔다." },
+    { w: "tedious", p: "형", m: "지루한, 따분한", e: "The task was tedious but necessary.", k: "그 작업은 지루했지만 필요했다." },
+    { w: "trivial", p: "형", m: "사소한, 하찮은", e: "Do not waste time on trivial details.", k: "사소한 세부 사항에 시간을 낭비하지 마라." },
+    { w: "unprecedented", p: "형", m: "전례 없는", e: "The storm caused unprecedented damage.", k: "그 폭풍은 전례 없는 피해를 일으켰다." }
+  ],
+  [
+    { w: "supplement", p: "동", m: "보충하다; 보충물", e: "Many students supplement their income with part-time work.", k: "많은 학생이 아르바이트로 소득을 보충한다." },
+    { w: "suppress", p: "동", m: "억압하다, 억제하다", e: "The medicine suppresses the immune response.", k: "그 약은 면역 반응을 억제한다." },
+    { w: "transmit", p: "동", m: "전달하다, 옮기다", e: "Mosquitoes can transmit serious diseases.", k: "모기는 심각한 질병을 옮길 수 있다." },
+    { w: "utilize", p: "동", m: "활용하다", e: "The building utilizes natural light.", k: "그 건물은 자연광을 활용한다." },
+    { w: "validate", p: "동", m: "입증하다, 타당성을 확인하다", e: "The experiment validated the new model.", k: "그 실험은 새 모델을 입증했다." }
+  ],
+  [
+    { w: "versatile", p: "형", m: "다재다능한, 다용도의", e: "Bamboo is a versatile building material.", k: "대나무는 다용도의 건축 자재다." },
+    { w: "viable", p: "형", m: "실행 가능한, 생존 가능한", e: "Solar power is now a viable alternative.", k: "태양광은 이제 실행 가능한 대안이다." },
+    { w: "warrant", p: "동", m: "정당화하다; 영장", e: "The evidence does not warrant such a strong claim.", k: "그 증거는 그토록 강한 주장을 정당화하지 못한다." },
+    { w: "yield", p: "동", m: "산출하다, 양보하다", e: "The experiment yielded surprising results.", k: "그 실험은 놀라운 결과를 산출했다." },
+    { w: "scope", p: "명", m: "범위, 여지", e: "That question is beyond the scope of this study.", k: "그 질문은 이 연구의 범위를 벗어난다." }
+  ],
+  [
+    { w: "sequence", p: "명", m: "순서, 연속", e: "The book explains the sequence of events.", k: "그 책은 사건의 순서를 설명한다." },
+    { w: "stimulus", p: "명", m: "자극, 자극제", e: "Tax cuts act as a stimulus for spending.", k: "감세는 소비에 대한 자극제 역할을 한다." },
+    { w: "subsequent", p: "형", m: "이후의, 그 다음의", e: "Subsequent studies confirmed the finding.", k: "이후 연구들이 그 발견을 확인했다." },
+    { w: "sufficient", p: "형", m: "충분한", e: "The evidence is sufficient to support the claim.", k: "그 증거는 주장을 뒷받침하기에 충분하다." },
+    { w: "deter", p: "동", m: "단념시키다, 저지하다", e: "Higher fines may deter illegal dumping.", k: "더 높은 벌금은 불법 투기를 저지할 수 있다." }
+  ]
+];
+
+const VOCAB_ALL = VOCAB_SETS.reduce(function (a, s) { return a.concat(s); }, []);
+const VOCAB_BY_WORD = {};
+VOCAB_ALL.forEach(function (v) { VOCAB_BY_WORD[v.w] = v; });
+
+let vocabDay = { off: 0, learned: {}, best: {} };
+let vocabReveal = {};
+let vocabMode = "memo";      // memo | test
+let vocabDir = "en2ko";      // en2ko | ko2en
+let vocabQuiz = null;        // 진행 중/끝난 테스트
+
+function vocabKey() { return "vocab:" + dateKey(); }
+
+function vocabDayNo() {
+  const n = new Date();
+  const mid = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.floor(mid.getTime() / 86400000);
+}
+function vocabBaseSetNo() {
+  const L = VOCAB_SETS.length;
+  return ((vocabDayNo() % L) + L) % L;
+}
+function vocabSetNo() { return vocabBaseSetNo() + (Number(vocabDay.off) || 0); }
+function vocabSetIndex() { return vocabSetNo() % VOCAB_SETS.length; }
+function vocabWords() { return VOCAB_SETS[vocabSetIndex()]; }
+
+function loadVocabDay() {
+  let v = null;
+  try { v = JSON.parse(safeGet(vocabKey()) || "null"); } catch (e) { v = null; }
+  if (!v || typeof v !== "object") v = {};
+  return {
+    off: Math.max(0, Math.floor(Number(v.off) || 0)),
+    learned: (v.learned && typeof v.learned === "object") ? v.learned : {},
+    best: (v.best && typeof v.best === "object") ? v.best : {}
+  };
+}
+function saveVocabDay() {
+  safeSet(vocabKey(), JSON.stringify(vocabDay));
+  try { if (typeof Sync !== "undefined" && Sync.touch) Sync.touch(vocabKey()); } catch (e) {}
+}
+
+function vocabLearnedCount(words) {
+  return words.filter(function (w) { return !!vocabDay.learned[w.w]; }).length;
+}
+function vocabBestOf(setNo) {
+  const v = vocabDay.best[String(setNo)];
+  return (typeof v === "number" && v >= 0) ? v : null;
+}
+
+/* 전체 날짜의 vocab: 키를 모아 누적 외운 단어 수(중복 제외)를 센다 */
+function vocabOverall() {
+  const seen = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k.indexOf("vocab:") !== 0) continue;
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { continue; }
+    if (!v || typeof v !== "object" || !v.learned) continue;
+    Object.keys(v.learned).forEach(function (w) { if (v.learned[w]) seen[w] = 1; });
+  }
+  return Object.keys(seen).length;
+}
+
+function shuffleArr(a) {
+  const out = a.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = out[i]; out[i] = out[j]; out[j] = t;
+  }
+  return out;
+}
+
+function buildQuiz(dir, words) {
+  const qs = words.map(function (w) {
+    const prompt = dir === "en2ko" ? w.w : w.m;
+    const answer = dir === "en2ko" ? w.m : w.w;
+    const same = VOCAB_ALL.filter(function (x) { return x.w !== w.w && x.p === w.p; });
+    const rest = VOCAB_ALL.filter(function (x) { return x.w !== w.w && x.p !== w.p; });
+    const pool = shuffleArr(same).concat(shuffleArr(rest));
+    const picks = [];
+    for (let i = 0; i < pool.length && picks.length < 3; i++) {
+      const val = dir === "en2ko" ? pool[i].m : pool[i].w;
+      if (val === answer) continue;
+      if (picks.indexOf(val) >= 0) continue;
+      picks.push(val);
+    }
+    const options = shuffleArr([answer].concat(picks));
+    return { w: w, prompt: prompt, answer: answer, options: options, answerIdx: options.indexOf(answer) };
+  });
+  return {
+    dir: dir, qs: shuffleArr(qs), i: 0, picked: -1, answered: false, correct: 0, done: false, score: null
+  };
+}
+
+function vocabQuizSaveResult() {
+  const q = vocabQuiz;
+  if (!q || !q.done) return;
+  const setNo = vocabSetNo();
+  const key = String(setNo);
+  const prev = vocabBestOf(setNo);
+  if (prev == null || q.score > prev) vocabDay.best[key] = q.score;
+  saveVocabDay();
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderVocab() {
+  const root = document.getElementById("vc-root");
+  if (!root) return;
+  const words = vocabWords();
+  const learned = vocabLearnedCount(words);
+  const best = vocabBestOf(vocabSetNo());
+  const overall = vocabOverall();
+  const d = new Date();
+  const dLabel = (d.getMonth() + 1) + ". " + pad2(d.getDate());
+
+  let body = "";
+  if (vocabMode === "memo") body = vocabMemoHTML(words, best);
+  else body = vocabTestHTML(words);
+
+  root.innerHTML = `
+    <div class="vc-top">
+      <div class="vc-top-row">
+        <div>
+          <div class="vc-eyebrow">TODAY'S 5 WORDS · ${dateKey()}</div>
+          <div class="vc-setname">${dLabel} <small>Set ${vocabSetIndex() + 1}/${VOCAB_SETS.length}</small></div>
+        </div>
+        <button class="vc-nextbtn" type="button" data-vc="nextset">+ 다음 5단어</button>
+      </div>
+      <div class="vc-dots">${words.map(function (w) { return `<span class="vc-dot${vocabDay.learned[w.w] ? " on" : ""}"></span>`; }).join("")}</div>
+      <div class="vc-metarow">
+        <span>외운 단어 <b>${learned}/5</b>${best != null ? ` · 테스트 최고 <b>${best}/5</b>` : ""}</span>
+        <span>누적 <b>${overall}</b>단어</span>
+      </div>
+    </div>
+
+    <div class="vc-modes">
+      <button class="vc-modebtn ${vocabMode === "memo" ? "active" : ""}" type="button" data-vc="mode-memo">📖 암기</button>
+      <button class="vc-modebtn ${vocabMode === "test" ? "active" : ""}" type="button" data-vc="mode-test">📝 테스트</button>
+    </div>
+
+    ${body}
+
+    ${vocabDay.off > 0 ? `<button class="vc-ghost vc-firstset" type="button" data-vc="firstset">오늘 첫 5단어로 돌아가기</button>` : ""}
+  `;
+}
+
+function vocabMemoHTML(words, best) {
+  const cards = words.map(function (w) {
+    const on = !!vocabDay.learned[w.w];
+    const open = !!vocabReveal[w.w];
+    return `
+      <article class="vc-card${open ? " open" : ""}${on ? " learned" : ""}" data-vc="reveal" data-w="${escapeHtml(w.w)}">
+        <div class="vc-chead">
+          <div class="vc-word">${escapeHtml(w.w)}<span class="vc-pos">${escapeHtml(w.p)}</span></div>
+          <button class="vc-check${on ? " on" : ""}" type="button" data-vc="learn" data-w="${escapeHtml(w.w)}">${on ? "✓ 외웠음" : "외웠음"}</button>
+        </div>
+        <div class="vc-mean">${escapeHtml(w.m)}</div>
+        <div class="vc-hintline">카드를 눌러 뜻 · 예문 보기</div>
+        <div class="vc-exbox">
+          <p class="vc-ex">${escapeHtml(w.e)}</p>
+          <p class="vc-exko">${escapeHtml(w.k)}</p>
+        </div>
+      </article>`;
+  }).join("");
+
+  return `
+    <div class="vc-list">${cards}</div>
+    <button class="vc-primary" type="button" data-vc="start">📝 5단어 테스트 시작</button>
+    ${best != null ? `<p class="vc-note">이 세트 테스트 최고 점수 ${best}/5 · 틀린 단어는 다시 암기 카드로 돌아와 확인해요.</p>` : `<p class="vc-note">뜻을 다 봤으면 테스트로 넘어가요. 영→한 / 한→영 중에 골라 5문제로 확인해요.</p>`}
+  `;
+}
+
+function vocabTestHTML(words) {
+  const q = vocabQuiz;
+  if (!q) {
+    return `
+      <div class="vc-intro">
+        <p>오늘의 5단어로 4지선다 테스트를 봐요. 틀리면 바로 정답과 예문을 보여 주고, 끝나면 점수와 복습 목록을 정리해 줘요.</p>
+        <div class="vc-dir">
+          <button class="vc-dirbtn${vocabDir === "en2ko" ? " active" : ""}" type="button" data-vc="dir-en">영 → 한</button>
+          <button class="vc-dirbtn${vocabDir === "ko2en" ? " active" : ""}" type="button" data-vc="dir-ko">한 → 영</button>
+        </div>
+        <button class="vc-primary" type="button" data-vc="start">테스트 시작 · 5문제</button>
+      </div>`;
+  }
+
+  if (q.done) return vocabResultHTML(q);
+
+  const cur = q.qs[q.i];
+  const pct = Math.round((q.i / q.qs.length) * 100);
+  const opts = cur.options.map(function (op, idx) {
+    let cls = "vc-opt";
+    if (q.answered) {
+      if (idx === cur.answerIdx) cls += " correct";
+      else if (idx === q.picked) cls += " wrong";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" type="button" data-vc="opt" data-i="${idx}"${q.answered ? ' aria-disabled="true"' : ""}>${escapeHtml(op)}</button>`;
+  }).join("");
+
+  const fb = q.answered ? `
+    <div class="vc-fb">
+      <div class="vc-fb-t ${q.picked === cur.answerIdx ? "ok" : "no"}">${q.picked === cur.answerIdx ? "정답!" : "오답 · 정답은 " + escapeHtml(cur.answer)}</div>
+      <div class="vc-fb-m"><b>${escapeHtml(cur.w.w)}</b> ${escapeHtml(cur.w.p)} · ${escapeHtml(cur.w.m)}<br>${escapeHtml(cur.w.e)}<br><span class="vc-fb-k">${escapeHtml(cur.w.k)}</span></div>
+    </div>` : "";
+
+  return `
+    <div class="vc-quizbar">
+      <span>${q.i + 1} / ${q.qs.length}</span>
+      <div class="vc-qbar"><div style="width:${q.answered ? Math.round(((q.i + 1) / q.qs.length) * 100) : pct}%"></div></div>
+      <span>${q.dir === "en2ko" ? "영→한" : "한→영"}</span>
+    </div>
+    <div class="vc-qcard">
+      <div class="vc-qk">${q.dir === "en2ko" ? "이 단어의 뜻은?" : "이 뜻에 맞는 단어는?"}</div>
+      <div class="vc-qword${q.dir === "ko2en" ? " ko" : ""}">${escapeHtml(cur.prompt)}</div>
+      <div class="vc-opts">${opts}</div>
+      ${fb}
+    </div>
+    ${q.answered ? `<button class="vc-primary" type="button" data-vc="nextq">${q.i + 1 === q.qs.length ? "결과 보기" : "다음 문제"}</button>` : ""}
+    <button class="vc-ghost" type="button" data-vc="mode-memo">암기 카드로 돌아가기</button>
+  `;
+}
+
+function vocabResultHTML(q) {
+  const wrong = q.qs.filter(function (x) { return x.picked !== x.answerIdx; });
+  const wrongHTML = wrong.length ? `
+    <div class="vc-wrong">
+      <div class="vc-wrong-h">틀린 단어 ${wrong.length}개 복습</div>
+      ${wrong.map(function (x) { return `
+        <div class="vc-wrow">
+          <b>${escapeHtml(x.w.w)}</b> <span>${escapeHtml(x.w.p)} · ${escapeHtml(x.w.m)}</span>
+          <em>${escapeHtml(x.w.e)}<br>${escapeHtml(x.w.k)}</em>
+        </div>`; }).join("")}
+    </div>` : `<div class="vc-wrong"><div class="vc-wrong-h">틀린 단어가 없어요. 오늘 5단어 완벽! 🎉</div></div>`;
+
+  const msg = q.score === 5 ? "완벽해요. 오늘 5단어는 끝!" :
+    q.score >= 3 ? "좋아요. 틀린 단어만 한 번 더 보고 가요." : "괜찮아요. 복습 목록으로 다시 익히면 돼요.";
+
+  return `
+    <div class="vc-result">
+      <div class="vc-score">${q.score}<span> / 5</span></div>
+      <div class="vc-score-msg">${msg}</div>
+    </div>
+    ${wrongHTML}
+    <div class="vc-dir vc-dir-result">
+      <button class="vc-dirbtn${q.dir === "en2ko" ? " active" : ""}" type="button" data-vc="dir-en">영 → 한 다시</button>
+      <button class="vc-dirbtn${q.dir === "ko2en" ? " active" : ""}" type="button" data-vc="dir-ko">한 → 영 다시</button>
+    </div>
+    <button class="vc-primary" type="button" data-vc="retry">같은 방향으로 다시</button>
+    <button class="vc-ghost" type="button" data-vc="mode-memo">암기 카드로</button>
+  `;
+}
+
+/* ---------------- 동작 ---------------- */
+function vocabSetOff(off) {
+  vocabDay.off = Math.max(0, Math.floor(Number(off) || 0));
+  vocabReveal = {};
+  vocabQuiz = null;
+  vocabMode = "memo";
+  saveVocabDay();
+  renderVocab();
+  window.scrollTo(0, 0);
+}
+
+function vocabStartQuiz() {
+  vocabQuiz = buildQuiz(vocabDir, vocabWords());
+  vocabMode = "test";
+  renderVocab();
+  const bar = document.querySelector(".vc-quizbar");
+  if (bar) bar.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+function vocabAnswer(idx) {
+  const q = vocabQuiz;
+  if (!q || q.done || q.answered) return;
+  const cur = q.qs[q.i];
+  q.picked = idx;
+  cur.picked = idx;
+  q.answered = true;
+  if (idx === cur.answerIdx) q.correct++;
+  renderVocab();
+  const fb = document.querySelector("#view-vocab .vc-fb");
+  if (fb) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function vocabNextQuestion() {
+  const q = vocabQuiz;
+  if (!q || !q.answered) return;
+  if (q.i + 1 >= q.qs.length) {
+    q.done = true;
+    q.score = q.correct;
+    vocabQuizSaveResult();
+    renderVocab();
+    const el = document.querySelector(".vc-result");
+    if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    return;
+  }
+  q.i++;
+  q.picked = -1;
+  q.answered = false;
+  renderVocab();
+}
+
+(function bindVocab() {
+  const view = document.getElementById("view-vocab");
+  if (!view) return;
+  view.addEventListener("click", function (e) {
+    const t = e.target.closest("[data-vc]");
+    if (!t) return;
+    const act = t.getAttribute("data-vc");
+
+    if (act === "reveal") {
+      const w = t.getAttribute("data-w");
+      if (!w) return;
+      if (vocabReveal[w]) delete vocabReveal[w]; else vocabReveal[w] = 1;
+      renderVocab();
+    } else if (act === "learn") {
+      e.stopPropagation();
+      const w = t.getAttribute("data-w");
+      if (!w) return;
+      if (vocabDay.learned[w]) delete vocabDay.learned[w]; else vocabDay.learned[w] = 1;
+      saveVocabDay();
+      renderVocab();
+    } else if (act === "nextset") {
+      vocabSetOff(vocabDay.off + 1);
+    } else if (act === "firstset") {
+      vocabSetOff(0);
+    } else if (act === "mode-memo") {
+      vocabMode = "memo";
+      renderVocab();
+      window.scrollTo(0, 0);
+    } else if (act === "mode-test") {
+      vocabMode = "test";
+      if (vocabQuiz && vocabQuiz.done) vocabQuiz = null;
+      renderVocab();
+      window.scrollTo(0, 0);
+    } else if (act === "dir-en" || act === "dir-ko") {
+      vocabDir = (act === "dir-en") ? "en2ko" : "ko2en";
+      if (vocabQuiz) vocabQuiz = buildQuiz(vocabDir, vocabWords());
+      renderVocab();
+    } else if (act === "start") {
+      vocabStartQuiz();
+    } else if (act === "opt") {
+      vocabAnswer(Number(t.getAttribute("data-i")));
+    } else if (act === "nextq") {
+      vocabNextQuestion();
+    } else if (act === "retry") {
+      vocabQuiz = buildQuiz(vocabDir, vocabWords());
+      renderVocab();
+      window.scrollTo(0, 0);
+    }
+  });
+})();
+
+vocabDay = loadVocabDay();
+
 /* 부팅 */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
@@ -4804,6 +5680,7 @@ const bootPlan = loadPlan(planState.date);
 planState.items = bootPlan.items;
 planState.saved = bootPlan.saved;
 renderPlanner();
+renderVocab();
 Sync.init();
 </script>
 </body>
