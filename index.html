@@ -2034,6 +2034,115 @@
   .admin-acts button.danger { color: var(--pink); border-color: rgba(250, 45, 72, 0.35); background: var(--pink-soft); }
   .admin-empty { padding: 22px 12px; text-align: center; font-size: 12.5px; color: var(--ink-3); border: 1px dashed var(--border); border-radius: 14px; }
   .admin-load { padding: 26px 12px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+
+  /* AI 맞춤 문제 생성 배너 & 모달 */
+  .ai-banner {
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 13px 15px;
+    border: 1px solid rgba(48, 209, 88, 0.32);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(48, 209, 88, 0.12), rgba(10, 132, 255, 0.08));
+    color: var(--ink);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .ai-banner:active { transform: scale(0.99); }
+  .ai-banner-l { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .ai-banner-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(48, 209, 88, 0.18);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .ai-banner-t { font-size: 14px; font-weight: 800; letter-spacing: -0.25px; }
+  .ai-banner-s { margin-top: 2px; font-size: 11.5px; color: var(--ink-2); }
+  .ai-banner-go {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(48, 209, 88, 0.14);
+  }
+  .ai-field { margin-bottom: 12px; }
+  .ai-lbl { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+  .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ai-chip {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ai-chip.on {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: rgba(48, 209, 88, 0.45);
+  }
+  .ai-input, .ai-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    outline: none;
+  }
+  .ai-textarea { min-height: 78px; resize: vertical; line-height: 1.5; }
+  .ai-input:focus, .ai-textarea:focus { border-color: rgba(48, 209, 88, 0.55); }
+  .ai-preview {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .ai-send-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    text-decoration: none;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .ai-hist { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .ai-hist-item {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    margin-top: 6px;
+  }
+  .ai-hist-item b { color: var(--ink); }
 </style> 
 </head>
 <body>
@@ -2093,6 +2202,17 @@
         <span class="c-green">완료 <b id="cnt-done">0</b></span>
       </div>
     </section>
+
+    <button class="ai-banner" id="ai-gen-open" type="button">
+      <div class="ai-banner-l">
+        <span class="ai-banner-ico" aria-hidden="true">✨</span>
+        <div>
+          <div class="ai-banner-t">AI 맞춤 문제 만들기</div>
+          <div class="ai-banner-s">과목·단원·원하는 유형 입력 → 새 트랙 생성</div>
+        </div>
+      </div>
+      <span class="ai-banner-go">만들기 ›</span>
+    </button>
 
     <nav class="filters" id="filters">
       <button class="chip active" data-subj="전체">전체</button>
@@ -2263,6 +2383,10 @@
 
 <div class="modal-backdrop" id="admin-modal" aria-hidden="true">
   <div class="sheet admin-sheet" id="admin-sheet" role="dialog" aria-modal="true" aria-label="관리자"></div>
+</div>
+
+<div class="modal-backdrop" id="ai-modal" aria-hidden="true">
+  <div class="sheet acct-sheet" id="ai-sheet" role="dialog" aria-modal="true" aria-label="AI 맞춤 문제 생성"></div>
 </div>
 
 <script>
@@ -4295,10 +4419,11 @@ function showToast(msg) {
 
 // 피클 앱 안에서만 열리는 prompt: 링크는 웹(PWA)에서 안내로 대체
 document.addEventListener("click", (e) => {
+  if (PICKLE_MINIPAGE) return;
   const link = e.target.closest('a[href^="prompt:"]');
   if (!link) return;
   e.preventDefault();
-  showToast("문제 사진은 피클 채팅으로 보내면 1~3일 안에 새 트랙으로 올라와요.");
+  showToast("문제 사진·AI 요청은 피클 채팅으로 보내면 새 트랙으로 올려 드릴게요.");
 });
 
 /* 타이머 화면 갱신 */
@@ -6609,8 +6734,244 @@ planState.items = bootPlan.items;
 planState.saved = bootPlan.saved;
 renderPlanner();
 renderVocab();
+/* =====================================================================
+   AI 맞춤 문제 생성 요청
+   ---------------------------------------------------------------------
+   사용자가 과목/단원/유형/난이도를 입력하면 localStorage["ai_req:latest"]에
+   저장해 미니앱에서는 prompt: 버튼으로, 웹에서는 복사로 피클에게 전달한다.
+   ===================================================================== */
+const AiGen = (() => {
+  const LATEST_KEY = "ai_req:latest";
+  const HIST_KEY = "ai_req:history";
+  const SUBJECTS = ["수학 · 미적분Ⅰ", "수학 · 대수", "통합과학", "영어", "국어", "기타"];
+  const LEVELS = ["기본 개념", "내신·모고 3~4점", "고난도 킬러"];
+  const COUNTS = ["1문제", "3문제"];
+
+  let state = {
+    subject: SUBJECTS[0],
+    level: LEVELS[1],
+    count: COUNTS[0],
+    topic: "",
+    extra: ""
+  };
+
+  function load() {
+    try {
+      const raw = safeGet(LATEST_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = Object.assign({}, state, parsed);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function loadHist() {
+    try {
+      const raw = safeGet(HIST_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+
+  function buildText() {
+    const topic = (state.topic || "").trim() || "(주제 미입력)";
+    const extra = (state.extra || "").trim();
+    return [
+      `[실력 UP AI 문제 요청]`,
+      `• 과목: ${state.subject}`,
+      `• 주제/내용: ${topic}`,
+      `• 난이도: ${state.level} / 문항 수: ${state.count}`,
+      extra ? `• 추가 요청: ${extra}` : ""
+    ].filter(Boolean).join("\n");
+  }
+
+  function saveLatest() {
+    const payload = {
+      subject: state.subject,
+      level: state.level,
+      count: state.count,
+      topic: (state.topic || "").trim(),
+      extra: (state.extra || "").trim(),
+      updatedAt: new Date().toISOString()
+    };
+    safeSet(LATEST_KEY, JSON.stringify(payload));
+    const prev = document.getElementById("ai-preview-box");
+    if (prev) prev.textContent = buildText();
+  }
+
+  function pushHist() {
+    const topic = (state.topic || "").trim();
+    if (!topic) return;
+    const hist = loadHist().filter(h => !(h.subject === state.subject && h.topic === topic));
+    hist.unshift({
+      subject: state.subject,
+      level: state.level,
+      count: state.count,
+      topic: topic,
+      at: new Date().toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })
+    });
+    safeSet(HIST_KEY, JSON.stringify(hist.slice(0, 5)));
+  }
+
+  function close() {
+    const m = document.getElementById("ai-modal");
+    if (!m) return;
+    m.classList.remove("open");
+    m.setAttribute("aria-hidden", "true");
+  }
+
+  function render() {
+    const sheet = document.getElementById("ai-sheet");
+    if (!sheet) return;
+    const hist = loadHist();
+    sheet.innerHTML = `
+      <div class="sheet-head">
+        <div>
+          <div class="np-label">AI PROBLEM GENERATOR</div>
+          <h2 class="acct-h2">AI 맞춤 문제 만들기</h2>
+        </div>
+        <button class="close-btn" id="ai-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <p class="acct-lead">원하는 단원이나 틀린 문제 내용을 적으면, 피클이 고2 수준에 맞춰 새 트랙(문제·풀이·정답)으로 올려 드려요.</p>
+
+      <div class="ai-field">
+        <span class="ai-lbl">과목</span>
+        <div class="ai-chips" data-group="subject">
+          ${SUBJECTS.map(s => `<button class="ai-chip ${state.subject === s ? "on" : ""}" type="button" data-val="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="ai-field">
+        <span class="ai-lbl">단원 · 주제 또는 원하는 문제</span>
+        <textarea class="ai-textarea" id="ai-topic" placeholder="예: 수열의 극한 도형 활용, 하이탑 뉴턴 운동법칙 계산형, 또는 틀린 문제 내용 붙여넣기">${escapeHtml(state.topic || "")}</textarea>
+      </div>
+
+      <div class="ai-field">
+        <span class="ai-lbl">난이도</span>
+        <div class="ai-chips" data-group="level">
+          ${LEVELS.map(l => `<button class="ai-chip ${state.level === l ? "on" : ""}" type="button" data-val="${escapeHtml(l)}">${escapeHtml(l)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="ai-field">
+        <span class="ai-lbl">문항 수</span>
+        <div class="ai-chips" data-group="count">
+          ${COUNTS.map(c => `<button class="ai-chip ${state.count === c ? "on" : ""}" type="button" data-val="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="ai-field">
+        <span class="ai-lbl">추가 요청 (선택)</span>
+        <input class="ai-input" id="ai-extra" type="text" placeholder="예: 함정 선지 포함, 풀이 과정 자세히" value="${escapeHtml(state.extra || "")}">
+      </div>
+
+      <div class="ai-preview" id="ai-preview-box">${escapeHtml(buildText())}</div>
+
+      ${PICKLE_MINIPAGE
+        ? `<a class="acct-btn primary ai-send-link" id="ai-prompt-link" href="prompt:실력 UP 앱에 입력한 AI 맞춤 문제 만들어 주세요!">🤖 피클에게 AI 문제 바로 요청하기</a>`
+        : `<button class="acct-btn primary" id="ai-copy-btn" type="button" style="width:100%">📋 요청 문구 복사하고 피클에 보내기</button>`}
+
+      ${hist.length ? `
+        <div class="ai-hist">
+          <span class="ai-lbl">최근 요청</span>
+          ${hist.map(h => `<div class="ai-hist-item"><b>${escapeHtml(h.subject)}</b> · ${escapeHtml(h.level)} (${escapeHtml(h.count)})<br>${escapeHtml(h.topic)} <span style="opacity:.6">· ${escapeHtml(h.at || "")}</span></div>`).join("")}
+        </div>
+      ` : ""}
+    `;
+
+    sheet.querySelector("#ai-close").addEventListener("click", close);
+    sheet.querySelectorAll(".ai-chips").forEach(grp => {
+      const key = grp.getAttribute("data-group");
+      grp.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ai-chip");
+        if (!btn) return;
+        state[key] = btn.getAttribute("data-val");
+        grp.querySelectorAll(".ai-chip").forEach(b => b.classList.toggle("on", b === btn));
+        saveLatest();
+      });
+    });
+
+    const topicEl = sheet.querySelector("#ai-topic");
+    const extraEl = sheet.querySelector("#ai-extra");
+    topicEl.addEventListener("input", () => { state.topic = topicEl.value; saveLatest(); });
+    extraEl.addEventListener("input", () => { state.extra = extraEl.value; saveLatest(); });
+
+    const pLink = sheet.querySelector("#ai-prompt-link");
+    if (pLink) {
+      pLink.addEventListener("click", (e) => {
+        if (!(state.topic || "").trim()) {
+          e.preventDefault();
+          showToast("단원이나 원하는 주제를 먼저 입력해 주세요.");
+          topicEl.focus();
+          return;
+        }
+        saveLatest();
+        pushHist();
+        close();
+      });
+    }
+
+    const cBtn = sheet.querySelector("#ai-copy-btn");
+    if (cBtn) {
+      cBtn.addEventListener("click", () => {
+        if (!(state.topic || "").trim()) {
+          showToast("단원이나 원하는 주제를 먼저 입력해 주세요.");
+          topicEl.focus();
+          return;
+        }
+        saveLatest();
+        pushHist();
+        const txt = buildText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            showToast("복사했어요! 피클 채팅에 붙여넣어 주세요.");
+          }).catch(() => fallbackCopy(txt));
+        } else {
+          fallbackCopy(txt);
+        }
+      });
+    }
+  }
+
+  function fallbackCopy(txt) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("복사했어요! 피클 채팅에 붙여넣어 주세요.");
+    } catch (_) {
+      showToast("위 박스를 길게 눌러 복사해 주세요.");
+    }
+  }
+
+  function open() {
+    load();
+    render();
+    const m = document.getElementById("ai-modal");
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+  }
+
+  function init() {
+    const btn = document.getElementById("ai-gen-open");
+    if (btn) btn.addEventListener("click", open);
+    const m = document.getElementById("ai-modal");
+    if (m) m.addEventListener("click", (e) => { if (e.target === m) close(); });
+  }
+
+  return { init, open };
+})();
+
 Sync.init();
 Admin.init();
+AiGen.init();
 </script>
 </body>
 </html>
